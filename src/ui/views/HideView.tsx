@@ -9,6 +9,8 @@ import { ReportCard } from '../components/ReportCard'
 import { ItemsList, type ItemRow } from '../components/ItemsList'
 import { ModelChip } from '../components/ModelChip'
 import { SafeOutput } from '../components/OutputView'
+import { PresetSelect } from '../components/PresetSelect'
+import type { PresetChoice } from '../hooks/useSettings'
 import { useT } from '../hooks/useI18n'
 
 interface HideViewProps {
@@ -30,6 +32,8 @@ interface HideViewProps {
   readonly copied: boolean
   readonly notify: (message: string) => void
   readonly onNext: () => void
+  readonly preset: PresetChoice
+  readonly onPreset: (p: PresetChoice) => void
 }
 
 type FileState = { readonly state: 'idle' } | { readonly state: 'reading'; readonly name: string; readonly progress: number }
@@ -148,6 +152,7 @@ export function HideView(props: HideViewProps) {
           <header className="pane__head">
             <h2>{t('input.title')}</h2>
             <div className="pane__actions">
+              <PresetSelect value={props.preset} onChange={props.onPreset} />
               <button
                 type="button"
                 className="btn btn--ghost btn--sm"

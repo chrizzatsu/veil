@@ -36,28 +36,28 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>13/13</span>
+                <span class='fraction'>23/23</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">100% </span>
+                <span class="strong">85.71% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>18/21</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>7/7</span>
+                <span class='fraction'>10/10</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>9/9</span>
+                <span class='fraction'>18/18</span>
             </div>
         
             
@@ -96,27 +96,57 @@
 <a name='L20'></a><a href='#L20'>20</a>
 <a name='L21'></a><a href='#L21'>21</a>
 <a name='L22'></a><a href='#L22'>22</a>
-<a name='L23'></a><a href='#L23'>23</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L23'></a><a href='#L23'>23</a>
+<a name='L24'></a><a href='#L24'>24</a>
+<a name='L25'></a><a href='#L25'>25</a>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">20x</span>
+<span class="cline-any cline-yes">74x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">13x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">72x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">13x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-yes">37x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">56x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">26x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-yes">6x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-yes">22x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { CATEGORY_PRIORITY, PRIORITY, type Span } from './types'
 &nbsp;
@@ -130,15 +160,30 @@ const overlaps = (a: Span, b: Span): boolean =&gt; a.start &lt; b.end &amp;&amp;
  * Resolve overlapping spans: the stronger source/category wins, ties go to the
  * longer span. Returns a new array sorted by position.
  */
-export function mergeSpans(spans: readonly Span[]): Span[] {
+export function mergeSpans(spans: readonly Span[], source?: string): Span[] {
   const ordered = [...spans]
     .filter((s) =&gt; s.end &gt; s.start)
     .sort((a, b) =&gt; rank(b) - rank(a) || b.end - b.start - (a.end - a.start) || a.start - b.start)
-  const kept: Span[] = []
+  let kept: Span[] = []
   for (const candidate of ordered) {
-    if (!kept.some((k) =&gt; overlaps(k, candidate))) kept.push(candidate)
+    const hit = kept.find((k) =&gt; overlaps(k, candidate))
+    // A weaker span that reaches past the winner widens it, so no part of
+    // either value is left visible (e.g. a hidden word inside an email).
+    kept = hit ? kept.map((k) =&gt; (k === hit ? union(k, candidate, source) : k)) : [...kept, candidate]
   }
-  return kept.sort((a, b) =&gt; a.start - b.start)
+  const sorted = kept.sort((a, b) =&gt; a.start - b.start)
+  return sorted.reduce&lt;Span[]&gt;((acc, s) =&gt; {
+    const last = acc[acc.length - 1]
+    return last &amp;&amp; overlaps(last, s) ? <span class="branch-0 cbranch-no" title="branch not covered" >[...acc.slice(0, -1), union(last, s, source)] : [</span>...acc, s]
+  }, [])
+}
+&nbsp;
+function union(winner: Span, other: Span, source?: string): Span {
+  const start = Math.min(winner.start, other.start)
+  const end = Math.max(winner.end, other.end)
+  if (start === winner.start &amp;&amp; end === winner.end) return winner
+  const text = source ? <span class="branch-0 cbranch-no" title="branch not covered" >source.slice(start, end) : o</span>ther.end - other.start &gt;= winner.end - winner.start ? other.text : <span class="branch-1 cbranch-no" title="branch not covered" >winner.text</span>
+  return { ...winner, start, end, text }
 }
 &nbsp;</pre></td></tr></table></pre>
 
@@ -147,7 +192,7 @@ export function mergeSpans(spans: readonly Span[]): Span[] {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://vitest.dev/" target="_blank" rel="noopener noreferrer">Vitest</a>
-                at 2026-12-03T21:42:50.161Z
+                at 2026-12-03T22:12:54.118Z
             </div>
         <script src="../prettify.js"></script>
         <script>

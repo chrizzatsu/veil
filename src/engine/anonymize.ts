@@ -1,3 +1,4 @@
+import { makeFake } from './fakes'
 import { LABELS, type Category, type Mapping, type MappingEntry, type Span } from './types'
 
 const CASE_INSENSITIVE = new Set<Category>(['person', 'org', 'location', 'address', 'email', 'url', 'custom'])
@@ -16,7 +17,7 @@ export function entityKey(category: Category, value: string): string {
 function nextPlaceholder(category: Category, entries: readonly MappingEntry[]): string {
   const label = LABELS[category]
   const used = entries
-    .filter((e) => e.category === category)
+    .filter((e) => e.category === category && isPlaceholder(e.placeholder))
     .map((e) => Number(/_(\d+)\]$/.exec(e.placeholder)?.[1] ?? 0))
   return `[${label}_${Math.max(0, ...used) + 1}]`
 }
@@ -35,6 +36,23 @@ function findPersonAlias(s: Span, entries: readonly MappingEntry[]): MappingEntr
   return matches.length === 1 ? matches[0] : undefined
 }
 
+export type ReplacementStyle = 'placeholder' | 'realistic'
+
+export interface AnonymizeOptions {
+  readonly style?: ReplacementStyle
+}
+
+const PLACEHOLDER_FORM = /^\[[A-Z]+_\d+\]$/
+export const isPlaceholder = (value: string): boolean => PLACEHOLDER_FORM.test(value)
+
+/** Everything a fake must avoid: all originals and replacements seen so far, plus this input's spans. */
+function takenStrings(entries: readonly MappingEntry[], spans: readonly Span[]): Set<string> {
+  return new Set([
+    ...entries.flatMap((e) => [e.original.toLowerCase(), e.placeholder.toLowerCase()]),
+    ...spans.map((s) => s.text.toLowerCase()),
+  ])
+}
+
 export interface AnonymizeResult {
   readonly output: string
   readonly mapping: Mapping
@@ -46,7 +64,12 @@ export interface AnonymizeResult {
  * Replace every span with a placeholder. Reuses placeholders from `mapping`
  * so a conversation stays consistent across messages. Never mutates inputs.
  */
-export function anonymize(text: string, spans: readonly Span[], mapping: Mapping): AnonymizeResult {
+export function anonymize(
+  text: string,
+  spans: readonly Span[],
+  mapping: Mapping,
+  options: AnonymizeOptions = {},
+): AnonymizeResult {
   const sorted = [...spans].sort((a, b) => a.start - b.start)
   let entries: readonly MappingEntry[] = mapping.entries
   const replacements: Array<{ span: Span; placeholder: string }> = []
@@ -55,10 +78,20 @@ export function anonymize(text: string, spans: readonly Span[], mapping: Mapping
 
   for (const s of sorted) {
     if (s.start < cursor) continue
+    if (s.replacement !== undefined) {
+      output += text.slice(cursor, s.start) + s.replacement
+      replacements.push({ span: s, placeholder: s.replacement })
+      cursor = s.end
+      continue
+    }
     const key = entityKey(s.category, s.text)
     let entry = entries.find((e) => e.key === key) ?? findPersonAlias(s, entries)
     if (!entry) {
-      entry = { placeholder: nextPlaceholder(s.category, entries), original: s.text, category: s.category, key }
+      const fake =
+        options.style === 'realistic'
+          ? makeFake(s.category, s.text, { taken: takenStrings(entries, sorted), text })
+          : null
+      entry = { placeholder: fake ?? nextPlaceholder(s.category, entries), original: s.text, category: s.category, key }
       entries = [...entries, entry]
     }
     output += text.slice(cursor, s.start) + entry.placeholder

@@ -167,6 +167,27 @@ export const en = {
   'output.pdfFailed': 'Could not create the redacted PDF.',
   'footer.impressum': 'Impressum / Legal notice',
   'footer.privacy': 'Privacy',
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Replace with',
+  'modi.style.hint': 'Placeholders like [PERSON_1] are clearest. Realistic fakes read more naturally for the AI; restoring works for both.',
+  'modi.style.placeholder': 'Placeholders',
+  'modi.style.realistic': 'Realistic fakes',
+  'modi.mode.label': 'Mode',
+  'modi.mode.reversible': 'Reversible (pseudonymize)',
+  'modi.mode.reversibleHint': 'Placeholders are kept in this browser so you can restore the answer later.',
+  'modi.mode.final': 'Final (anonymize)',
+  'modi.mode.finalHint': 'Nothing is stored. The answer cannot be restored.',
+  'modi.generalize': 'Generalize ages and dates',
+  'modi.generalize.hint': 'Ages become decade ranges (52 → 50–59), full dates become month and year.',
+  'modi.final.restoreTitle': 'Restoring is switched off',
+  'modi.final.restoreBody': 'Final mode keeps nothing: no mapping, no key. Switch to Reversible mode in settings if you want to restore answers.',
+  'modi.preset.label': 'Template',
+  'modi.preset.hint': 'A template switches on the matching detectors and adds extra patterns.',
+  'modi.preset.none': 'No template',
+  'modi.preset.medical': 'Medical',
+  'modi.preset.legal': 'Legal',
+  'modi.preset.hr': 'HR',
+  'modi.preset.developer': 'Developer',
 }
 
 export type MessageKey = keyof typeof en

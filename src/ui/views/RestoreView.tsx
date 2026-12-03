@@ -11,10 +11,20 @@ interface RestoreViewProps {
   readonly sessionSize: number
   readonly onCopy: () => void
   readonly copied: boolean
+  readonly final?: boolean
 }
 
-export function RestoreView({ reply, setReply, result, sessionSize, onCopy, copied }: RestoreViewProps) {
+export function RestoreView({ reply, setReply, result, sessionSize, onCopy, copied, final }: RestoreViewProps) {
   const { t } = useT()
+  if (final) {
+    return (
+      <div className="final-note" role="status" data-testid="final-note">
+        <Icon name="eyeOff" size={20} />
+        <h2>{t('modi.final.restoreTitle')}</h2>
+        <p>{t('modi.final.restoreBody')}</p>
+      </div>
+    )
+  }
   return (
     <div className="panes">
       <section className="pane">

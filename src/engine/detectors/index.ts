@@ -5,6 +5,7 @@ import { detectCards, detectIbans } from './finance'
 import { detectIds } from './ids'
 import { detectAddresses, detectPeople } from './people'
 import { detectSecrets } from './secrets'
+import { detectPreset, presetEnabled, type PresetId } from '../presets'
 import { escapeRegExp, regexSpans } from './util'
 
 export interface DetectOptions {
@@ -12,6 +13,7 @@ export interface DetectOptions {
   readonly customTerms?: readonly string[]
   readonly allowlist?: readonly string[]
   readonly enabled?: Partial<Record<Category, boolean>>
+  readonly presets?: readonly PresetId[]
 }
 
 export const DEFAULT_ENABLED: Record<Category, boolean> = {
@@ -45,7 +47,8 @@ export function isAllowed(value: string, allowlist: readonly string[]): boolean 
 
 /** All rule-based detectors (everything except the optional on-device AI model). */
 export function detectPatterns(text: string, opts: DetectOptions = {}): Span[] {
-  const enabled = { ...DEFAULT_ENABLED, ...opts.enabled }
+  const presets = opts.presets ?? []
+  const enabled = { ...DEFAULT_ENABLED, ...opts.enabled, ...presetEnabled(presets) }
   const runs: ReadonlyArray<[Category, () => Span[]]> = [
     ['secret', () => detectSecrets(text)],
     ['email', () => detectEmails(text)],
@@ -63,5 +66,6 @@ export function detectPatterns(text: string, opts: DetectOptions = {}): Span[] {
   return runs
     .filter(([category]) => enabled[category])
     .flatMap(([, run]) => run())
+    .concat(detectPreset(text, presets))
     .filter((s) => !isAllowed(s.text, allowlist))
 }

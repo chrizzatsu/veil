@@ -1396,4 +1396,27 @@ main {
   line-height: 1.6;
   color: var(--text-2);
   margin: 0 0 8px;
+.input--sm {
+  width: auto;
+  padding: 5px 8px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.final-note {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  max-width: 560px;
+  padding: 32px 28px;
+  color: var(--muted);
+}
+
+.final-note h2 {
+  color: var(--text, inherit);
+  font-size: 17px;
+}
+
+.final-note p {
+  line-height: 1.6;
 }

@@ -25,6 +25,8 @@ export interface Span {
   readonly category: Category
   readonly source: SpanSource
   readonly score?: number
+  /** Fixed replacement text (generalization). Not stored in the mapping. */
+  readonly replacement?: string
 }
 
 export interface MappingEntry {

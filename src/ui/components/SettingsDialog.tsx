@@ -4,6 +4,7 @@ import type { ModelStatus } from '../../engine/nerClient'
 import { NER_DOWNLOAD_MB } from '../../workers/protocol'
 import { useT } from '../hooks/useI18n'
 import type { SettingsApi } from '../hooks/useSettings'
+import { PresetSelect } from './PresetSelect'
 import { Dialog } from './Dialog'
 
 interface SettingsDialogProps {
@@ -31,6 +32,49 @@ export function SettingsDialog({ open, onClose, settings, modelStatus, onEnableM
 
   return (
     <Dialog open={open} title={t('settings.title')} onClose={onClose} variant="side">
+      <section className="field">
+        <label className="field__label" htmlFor="preset">{t('modi.preset.label')}</label>
+        <p className="field__hint">{t('modi.preset.hint')}</p>
+        <PresetSelect id="preset" value={settings.preset} onChange={settings.setPreset} />
+      </section>
+
+      <section className="field">
+        <h3 className="field__label">{t('modi.mode.label')}</h3>
+        <div className="checks">
+          {(['reversible', 'final'] as const).map((m) => (
+            <label key={m} className="check check--block">
+              <input type="radio" name="mode" checked={settings.mode === m} onChange={() => settings.setMode(m)} data-testid={`mode-${m}`} />
+              <span>
+                <strong>{t(`modi.mode.${m}`)}</strong>
+                <span className="field__hint">{t(`modi.mode.${m}Hint`)}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        {settings.mode === 'final' && (
+          <label className="check check--block">
+            <input type="checkbox" checked={settings.generalize} onChange={(e) => settings.setGeneralize(e.target.checked)} data-testid="generalize" />
+            <span>
+              <strong>{t('modi.generalize')}</strong>
+              <span className="field__hint">{t('modi.generalize.hint')}</span>
+            </span>
+          </label>
+        )}
+      </section>
+
+      <section className="field">
+        <h3 className="field__label">{t('modi.style.label')}</h3>
+        <p className="field__hint">{t('modi.style.hint')}</p>
+        <div className="checks">
+          {(['placeholder', 'realistic'] as const).map((s) => (
+            <label key={s} className="check">
+              <input type="radio" name="style" checked={settings.style === s} onChange={() => settings.setStyle(s)} data-testid={`style-${s}`} />
+              <span>{t(`modi.style.${s}`)}</span>
+            </label>
+          ))}
+        </div>
+      </section>
+
       <section className="field">
         <h3 className="field__label">{t('settings.detect')}</h3>
         <div className="checks">

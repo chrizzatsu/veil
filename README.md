@@ -15,6 +15,9 @@ Everything runs in your browser. No server, no account, no tracking. Your text n
 - **Smart name detection (optional):** a multilingual AI model (`distilbert-base-multilingual-cased-ner-hrl`, about 136 MB, downloaded once) runs locally via WebAssembly and finds people, companies and places.
 - **Files:** PDF, Word (.docx), text/CSV/JSON/code, and screenshots and photos through on-device OCR. For images, Veil can export a **redacted PNG** with black boxes; for PDFs a **redacted PDF** (every page rendered to an image with solid black boxes, so no hidden text survives).
 - **Privacy report:** after hiding, see what you would have exposed (counts per category) and download it as a shareable PNG. Never contains the original values.
+- **Replacement style:** placeholders (`[PERSON_1]`) or realistic fakes (believable names, valid-checksum IBANs and Luhn-valid cards). Both restore the same way.
+- **Modes:** *reversible* (pseudonymize, default) or *final* (nothing is stored, answers cannot be restored, optional generalizing of ages and dates).
+- **Templates:** Medical, Legal, HR and Developer switch on fitting detectors and extra patterns (checksum-validated German health insurance, tax ID and social security numbers, case numbers, .env secrets, DB URLs, private IPs, internal hosts).
 - **Your rules:** words to always hide, words to never hide, select any text to hide it by hand.
 - **Encrypted session key:** save the placeholder mapping as an AES-256-GCM file (PBKDF2, 310k iterations) to restore answers later or on another device.
 - **12 languages:** English, Deutsch, Español, Français, Português, Italiano, Nederlands, Polski, Türkçe, 日本語, 中文, हिन्दी.
