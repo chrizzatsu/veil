@@ -152,4 +152,26 @@ export const nl: Messages = {
 
   'example.text':
     'Hoi Sanne,\n\nsnelle update over de deal met Van Dijk Logistiek. Daan de Vries (daan.devries@vandijk-logistiek.nl, +31 6 12345678) heeft gisteren de offerte getekend. Stuur de factuur alsjeblieft naar Prinsengracht 112, 1015 EA Amsterdam en gebruik onze rekening NL91 ABNA 0417 1643 00.\n\nDe stagingserver is 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nKun jij een vriendelijke vervolgmail aan Daan opstellen?\n\nGroetjes,\nTom Bakker',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Vervangen door',
+  'modi.style.hint': 'Plaatsaanduidingen zoals [PERSON_1] zijn het duidelijkst. Realistische nepgegevens lezen natuurlijker voor de AI; terugzetten werkt bij beide.',
+  'modi.style.placeholder': 'Plaatsaanduidingen',
+  'modi.style.realistic': 'Realistische nepgegevens',
+  'modi.mode.label': 'Modus',
+  'modi.mode.reversible': 'Omkeerbaar (pseudonimiseren)',
+  'modi.mode.reversibleHint': 'De plaatsaanduidingen blijven in deze browser, zodat je het antwoord later kunt terugzetten.',
+  'modi.mode.final': 'Definitief (anonimiseren)',
+  'modi.mode.finalHint': 'Er wordt niets opgeslagen. Het antwoord kan niet worden teruggezet.',
+  'modi.generalize': 'Leeftijden en data vergroven',
+  'modi.generalize.hint': 'Leeftijden worden tienjaarsbereiken (52 → 50–59), volledige data worden maand en jaar.',
+  'modi.final.restoreTitle': 'Terugzetten staat uit',
+  'modi.final.restoreBody': 'De definitieve modus bewaart niets: geen koppeling, geen sleutel. Schakel in de instellingen over naar “Omkeerbaar” als je antwoorden wilt terugzetten.',
+  'modi.preset.label': 'Sjabloon',
+  'modi.preset.hint': 'Een sjabloon schakelt de juiste detectors in en voegt extra patronen toe.',
+  'modi.preset.none': 'Geen sjabloon',
+  'modi.preset.medical': 'Medisch',
+  'modi.preset.legal': 'Juridisch',
+  'modi.preset.hr': 'HR',
+  'modi.preset.developer': 'Ontwikkeling',
 }

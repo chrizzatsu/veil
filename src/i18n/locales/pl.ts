@@ -152,4 +152,26 @@ export const pl: Messages = {
 
   'example.text':
     'Cześć Kasiu,\n\nkrótka aktualizacja w sprawie umowy z Nowak Logistyka. Tomasz Kowalski (tomasz.kowalski@nowak-logistyka.pl, +48 601 234 567) podpisał wczoraj ofertę. Wyślij proszę fakturę na adres ul. Marszałkowska 112, 00-017 Warszawa i użyj naszego konta PL61 1090 1014 0000 0712 1981 2874.\n\nSerwer testowy to 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nCzy możesz napisać uprzejmego e-maila z przypomnieniem do Tomasza?\n\nPozdrawiam,\nMarek Wiśniewski',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Zamień na',
+  'modi.style.hint': 'Znaczniki jak [PERSON_1] są najczytelniejsze. Realistyczne dane zastępcze brzmią naturalniej dla AI; przywracanie działa w obu przypadkach.',
+  'modi.style.placeholder': 'Znaczniki',
+  'modi.style.realistic': 'Realistyczne dane zastępcze',
+  'modi.mode.label': 'Tryb',
+  'modi.mode.reversible': 'Odwracalny (pseudonimizacja)',
+  'modi.mode.reversibleHint': 'Znaczniki zostają w tej przeglądarce, aby można było później przywrócić odpowiedź.',
+  'modi.mode.final': 'Ostateczny (anonimizacja)',
+  'modi.mode.finalHint': 'Nic nie jest zapisywane. Odpowiedzi nie da się przywrócić.',
+  'modi.generalize': 'Uogólnij wiek i daty',
+  'modi.generalize.hint': 'Wiek zamienia się w przedział dziesięcioletni (52 → 50–59), pełne daty w miesiąc i rok.',
+  'modi.final.restoreTitle': 'Przywracanie jest wyłączone',
+  'modi.final.restoreBody': 'Tryb ostateczny niczego nie zachowuje: ani mapowania, ani klucza. Przełącz w ustawieniach na „Odwracalny”, jeśli chcesz przywracać odpowiedzi.',
+  'modi.preset.label': 'Szablon',
+  'modi.preset.hint': 'Szablon włącza odpowiednie detektory i dodaje dodatkowe wzorce.',
+  'modi.preset.none': 'Bez szablonu',
+  'modi.preset.medical': 'Medyczny',
+  'modi.preset.legal': 'Prawny',
+  'modi.preset.hr': 'HR',
+  'modi.preset.developer': 'Programistyczny',
 }

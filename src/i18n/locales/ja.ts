@@ -152,4 +152,26 @@ export const ja: Messages = {
 
   'example.text':
     '佐藤さん、\n\n山田商事の件について、簡単にご報告します。田中 健太さん（kenta.tanaka@yamada-shoji.co.jp、+81 90 1234 5678）が、昨日お見積りに署名されました。請求書は〒100-0005 東京都千代田区丸の内1-9-1 宛てにお送りいただき、当社の口座 GB82 WEST 1234 5698 7654 32 をご利用ください。\n\nステージングサーバーは 10.0.4.17、API key は sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0 です。\n\n田中さんへの丁寧なフォローアップメールの下書きをお願いできますか？\n\nよろしくお願いいたします。\n鈴木 翔太',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': '置き換え方法',
+  'modi.style.hint': '[PERSON_1] のような仮名は最も分かりやすい形式です。リアルな偽データはAIにとって自然に読めます。どちらでも元に戻せます。',
+  'modi.style.placeholder': '仮名（プレースホルダー）',
+  'modi.style.realistic': 'リアルな偽データ',
+  'modi.mode.label': 'モード',
+  'modi.mode.reversible': '元に戻せる（仮名化）',
+  'modi.mode.reversibleHint': '回答を後で元に戻せるよう、仮名はこのブラウザに保存されます。',
+  'modi.mode.final': '完全（匿名化）',
+  'modi.mode.finalHint': '何も保存されません。回答は元に戻せません。',
+  'modi.generalize': '年齢と日付を一般化',
+  'modi.generalize.hint': '年齢は10歳刻みの範囲（52 → 50–59）に、完全な日付は年月だけになります。',
+  'modi.final.restoreTitle': '復元はオフです',
+  'modi.final.restoreBody': '完全モードでは対応表もキーも保存されません。回答を復元したい場合は、設定で「元に戻せる」に切り替えてください。',
+  'modi.preset.label': 'テンプレート',
+  'modi.preset.hint': 'テンプレートは適した検出を有効にし、追加のパターンを加えます。',
+  'modi.preset.none': 'テンプレートなし',
+  'modi.preset.medical': '医療',
+  'modi.preset.legal': '法務',
+  'modi.preset.hr': '人事',
+  'modi.preset.developer': '開発',
 }

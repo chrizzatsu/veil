@@ -11,6 +11,9 @@ Everything runs in your browser. No server, no account, no tracking. Your text n
 - **Hide → ask AI → restore.** Placeholders stay consistent across a whole conversation, so the AI understands who is who. Restoring also works when the AI reformats placeholders (`PERSON_1`, `[Person 1]`, `**[PERSON_1]**`, `\[PERSON\_1\]`).
 - **Finds a lot on its own:** emails, international phone numbers, IBANs (checksum-verified), card numbers (Luhn-verified), IP addresses, street addresses, ID numbers (SSN, NINO, DNI, PAN, CPF, codice fiscale and labeled IDs), API keys and tokens (OpenAI, Anthropic, AWS, GitHub, Stripe, Slack, Google, JWT, private keys, passwords in config files), and names after greetings, titles and sign-offs.
 - **Smart name detection (optional):** a multilingual AI model (`distilbert-base-multilingual-cased-ner-hrl`, about 136 MB, downloaded once) runs locally via WebAssembly and finds people, companies and places.
+- **Replacement style:** placeholders (`[PERSON_1]`) or realistic fakes (believable names, valid-checksum IBANs and Luhn-valid cards). Both restore the same way.
+- **Modes:** *reversible* (pseudonymize, default) or *final* (nothing is stored, answers cannot be restored, optional generalizing of ages and dates).
+- **Templates:** Medical, Legal, HR and Developer switch on fitting detectors and extra patterns (checksum-validated German health insurance, tax ID and social security numbers, case numbers, .env secrets, DB URLs, private IPs, internal hosts).
 - **Files:** PDF, Word (.docx), text/CSV/JSON/code, and screenshots and photos through on-device OCR. For images, Veil can export a **redacted PNG** with black boxes.
 - **Your rules:** words to always hide, words to never hide, select any text to hide it by hand.
 - **Encrypted session key:** save the placeholder mapping as an AES-256-GCM file (PBKDF2, 310k iterations) to restore answers later or on another device.

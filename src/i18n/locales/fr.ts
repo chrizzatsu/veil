@@ -152,4 +152,26 @@ export const fr: Messages = {
 
   'example.text':
     'Bonjour Sarah,\n\nun point rapide sur le dossier Maison Delmas. Daniel Moreau (daniel.moreau@delmas.fr, +33 6 12 34 56 78) a signé l’offre hier. Merci d’envoyer la facture au 14 rue de Rivoli, 75004 Paris et d’utiliser notre compte FR14 2004 1010 0505 0001 3M02 606.\n\nLe serveur de préproduction est 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nPeux-tu rédiger un e-mail de relance sympathique pour Daniel ?\n\nCordialement,\nThomas Lefèvre',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Remplacer par',
+  'modi.style.hint': 'Les marqueurs comme [PERSON_1] sont les plus clairs. Les faux réalistes se lisent plus naturellement pour l’IA ; la restauration fonctionne dans les deux cas.',
+  'modi.style.placeholder': 'Marqueurs',
+  'modi.style.realistic': 'Faux réalistes',
+  'modi.mode.label': 'Mode',
+  'modi.mode.reversible': 'Réversible (pseudonymiser)',
+  'modi.mode.reversibleHint': 'Les marqueurs restent dans ce navigateur pour pouvoir restaurer la réponse plus tard.',
+  'modi.mode.final': 'Définitif (anonymiser)',
+  'modi.mode.finalHint': 'Rien n’est conservé. La réponse ne peut pas être restaurée.',
+  'modi.generalize': 'Généraliser âges et dates',
+  'modi.generalize.hint': 'Les âges deviennent des tranches de dix ans (52 → 50–59), les dates complètes deviennent mois et année.',
+  'modi.final.restoreTitle': 'La restauration est désactivée',
+  'modi.final.restoreBody': 'Le mode définitif ne conserve rien : ni correspondance ni clé. Passez à « Réversible » dans les réglages pour restaurer des réponses.',
+  'modi.preset.label': 'Modèle',
+  'modi.preset.hint': 'Un modèle active les détecteurs adaptés et ajoute des motifs supplémentaires.',
+  'modi.preset.none': 'Aucun modèle',
+  'modi.preset.medical': 'Médical',
+  'modi.preset.legal': 'Juridique',
+  'modi.preset.hr': 'RH',
+  'modi.preset.developer': 'Développement',
 }

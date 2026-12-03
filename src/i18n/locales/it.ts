@@ -152,4 +152,26 @@ export const it: Messages = {
 
   'example.text':
     'Ciao Sara,\n\naggiornamento rapido sull’accordo con Rinaldi Forniture. Daniele Conti (daniele.conti@rinaldiforniture.it, +39 347 123 4567) ha firmato l’offerta ieri. Per favore invia la fattura a Via Giuseppe Garibaldi 112, 20121 Milano e usa il nostro conto IT60 X054 2811 1010 0000 0123 456.\n\nIl server di staging è 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nPuoi scrivere una bozza di e-mail di follow-up cordiale per Daniele?\n\nUn saluto,\nTommaso Ferrari',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Sostituisci con',
+  'modi.style.hint': 'I segnaposto come [PERSON_1] sono i più chiari. I dati falsi realistici risultano più naturali per l’IA; il ripristino funziona in entrambi i casi.',
+  'modi.style.placeholder': 'Segnaposto',
+  'modi.style.realistic': 'Dati falsi realistici',
+  'modi.mode.label': 'Modalità',
+  'modi.mode.reversible': 'Reversibile (pseudonimizzare)',
+  'modi.mode.reversibleHint': 'I segnaposto restano in questo browser, così puoi ripristinare la risposta più tardi.',
+  'modi.mode.final': 'Definitiva (anonimizzare)',
+  'modi.mode.finalHint': 'Non viene salvato nulla. La risposta non può essere ripristinata.',
+  'modi.generalize': 'Generalizza età e date',
+  'modi.generalize.hint': 'Le età diventano fasce di dieci anni (52 → 50–59), le date complete diventano mese e anno.',
+  'modi.final.restoreTitle': 'Il ripristino è disattivato',
+  'modi.final.restoreBody': 'La modalità definitiva non conserva nulla: né corrispondenze né chiave. Passa a «Reversibile» nelle impostazioni per ripristinare le risposte.',
+  'modi.preset.label': 'Modello',
+  'modi.preset.hint': 'Un modello attiva i rilevatori adatti e aggiunge pattern extra.',
+  'modi.preset.none': 'Nessun modello',
+  'modi.preset.medical': 'Medico',
+  'modi.preset.legal': 'Legale',
+  'modi.preset.hr': 'HR',
+  'modi.preset.developer': 'Sviluppo',
 }

@@ -152,4 +152,26 @@ export const zh: Messages = {
 
   'example.text':
     '小林你好，\n\n简单同步一下和华信科技的合作进展。王磊（wang.lei@huaxin-tech.com.cn，+86 138 0013 8000）昨天已经签署了报价单。请把发票寄到上海市浦东新区世纪大道100号，邮编200120，并使用我们的账户 GB82 WEST 1234 5698 7654 32。\n\n测试服务器是 10.0.4.17，API key 是 sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0。\n\n你能帮我给王磊起草一封友好的跟进邮件吗？\n\n此致\n李明',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': '替换方式',
+  'modi.style.hint': '像 [PERSON_1] 这样的占位符最清晰。逼真的假数据对 AI 来说读起来更自然；两种方式都可以还原。',
+  'modi.style.placeholder': '占位符',
+  'modi.style.realistic': '逼真的假数据',
+  'modi.mode.label': '模式',
+  'modi.mode.reversible': '可还原（假名化）',
+  'modi.mode.reversibleHint': '占位符保存在此浏览器中，方便你稍后还原回答。',
+  'modi.mode.final': '不可逆（匿名化）',
+  'modi.mode.finalHint': '不会保存任何内容，回答无法还原。',
+  'modi.generalize': '泛化年龄和日期',
+  'modi.generalize.hint': '年龄变为十年区间（52 → 50–59），完整日期只保留年月。',
+  'modi.final.restoreTitle': '还原已关闭',
+  'modi.final.restoreBody': '不可逆模式不保留任何内容：没有对应表，也没有密钥。如需还原回答，请在设置中切换到“可还原”。',
+  'modi.preset.label': '模板',
+  'modi.preset.hint': '模板会启用合适的检测并添加额外规则。',
+  'modi.preset.none': '无模板',
+  'modi.preset.medical': '医疗',
+  'modi.preset.legal': '法律',
+  'modi.preset.hr': '人事',
+  'modi.preset.developer': '开发',
 }

@@ -152,4 +152,26 @@ export const tr: Messages = {
 
   'example.text':
     'Merhaba Elif,\n\nYıldız Lojistik anlaşmasıyla ilgili kısa bir güncelleme. Mehmet Demir (mehmet.demir@yildizlojistik.com.tr, +90 532 123 45 67) teklifi dün imzaladı. Lütfen faturayı Atatürk Caddesi No: 112, 34710 Kadıköy/İstanbul adresine gönder ve hesabımız TR33 0006 1005 1978 6457 8413 26’yı kullan.\n\nTest sunucusu 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nMehmet’e samimi bir takip e-postası hazırlayabilir misin?\n\nSevgiler,\nCan Yılmaz',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Şununla değiştir',
+  'modi.style.hint': '[PERSON_1] gibi yer tutucular en açık olanıdır. Gerçekçi sahte veriler yapay zekâ için daha doğal okunur; geri yükleme her ikisinde de çalışır.',
+  'modi.style.placeholder': 'Yer tutucular',
+  'modi.style.realistic': 'Gerçekçi sahte veriler',
+  'modi.mode.label': 'Mod',
+  'modi.mode.reversible': 'Geri döndürülebilir (takma adlandırma)',
+  'modi.mode.reversibleHint': 'Yer tutucular bu tarayıcıda saklanır, böylece yanıtı sonra geri yükleyebilirsin.',
+  'modi.mode.final': 'Kalıcı (anonimleştirme)',
+  'modi.mode.finalHint': 'Hiçbir şey saklanmaz. Yanıt geri yüklenemez.',
+  'modi.generalize': 'Yaş ve tarihleri genelleştir',
+  'modi.generalize.hint': 'Yaşlar on yıllık aralıklara (52 → 50–59), tam tarihler ay ve yıla dönüşür.',
+  'modi.final.restoreTitle': 'Geri yükleme kapalı',
+  'modi.final.restoreBody': 'Kalıcı mod hiçbir şey saklamaz: eşleme de anahtar da yok. Yanıtları geri yüklemek istersen ayarlardan “Geri döndürülebilir” moduna geç.',
+  'modi.preset.label': 'Şablon',
+  'modi.preset.hint': 'Şablon uygun algılayıcıları açar ve ek desenler ekler.',
+  'modi.preset.none': 'Şablon yok',
+  'modi.preset.medical': 'Tıbbi',
+  'modi.preset.legal': 'Hukuk',
+  'modi.preset.hr': 'İK',
+  'modi.preset.developer': 'Yazılım',
 }

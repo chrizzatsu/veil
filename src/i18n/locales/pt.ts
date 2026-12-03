@@ -152,4 +152,26 @@ export const pt: Messages = {
 
   'example.text':
     'Olá Sara,\n\nponto de situação rápido sobre o negócio com a Atlântida Logística. O Daniel Ferreira (daniel.ferreira@atlantida-logistica.pt, +351 912 345 678) assinou a proposta ontem. Por favor, envia a fatura para a Rua Augusta 112, 1100-053 Lisboa e usa a nossa conta PT50 0002 0123 1234 5678 9015 4.\n\nO servidor de testes é 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nConsegues redigir um e-mail de seguimento simpático para o Daniel?\n\nCumprimentos,\nTiago Almeida',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Substituir por',
+  'modi.style.hint': 'Marcadores como [PERSON_1] são os mais claros. Dados falsos realistas soam mais naturais para a IA; a restauração funciona nos dois casos.',
+  'modi.style.placeholder': 'Marcadores',
+  'modi.style.realistic': 'Dados falsos realistas',
+  'modi.mode.label': 'Modo',
+  'modi.mode.reversible': 'Reversível (pseudonimizar)',
+  'modi.mode.reversibleHint': 'Os marcadores ficam neste navegador para você poder restaurar a resposta depois.',
+  'modi.mode.final': 'Definitivo (anonimizar)',
+  'modi.mode.finalHint': 'Nada é guardado. A resposta não pode ser restaurada.',
+  'modi.generalize': 'Generalizar idades e datas',
+  'modi.generalize.hint': 'Idades viram faixas de dez anos (52 → 50–59) e datas completas viram mês e ano.',
+  'modi.final.restoreTitle': 'A restauração está desativada',
+  'modi.final.restoreBody': 'O modo definitivo não guarda nada: nem correspondência nem chave. Mude para «Reversível» nas configurações se quiser restaurar respostas.',
+  'modi.preset.label': 'Modelo',
+  'modi.preset.hint': 'Um modelo ativa os detectores adequados e adiciona padrões extras.',
+  'modi.preset.none': 'Sem modelo',
+  'modi.preset.medical': 'Medicina',
+  'modi.preset.legal': 'Jurídico',
+  'modi.preset.hr': 'RH',
+  'modi.preset.developer': 'Desenvolvimento',
 }

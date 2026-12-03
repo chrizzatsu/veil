@@ -152,4 +152,26 @@ export const de: Messages = {
 
   'example.text':
     'Hallo Sarah,\n\nkurzes Update zum Deal mit Brandt Logistik. Daniel Weber (daniel.weber@brandt-logistik.de, +49 30 55570134) hat das Angebot gestern unterschrieben. Bitte schick die Rechnung an Friedrichstraße 112, 10117 Berlin und nutze unser Konto DE89 3704 0044 0532 0130 00.\n\nDer Staging-Server ist 10.0.4.17, API-Key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nKannst du eine freundliche Follow-up-Mail an Daniel entwerfen?\n\nViele Grüße\nTom Becker',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Ersetzen durch',
+  'modi.style.hint': 'Platzhalter wie [PERSON_1] sind am eindeutigsten. Realistische Fakes lesen sich für die KI natürlicher; das Zurücksetzen klappt bei beiden.',
+  'modi.style.placeholder': 'Platzhalter',
+  'modi.style.realistic': 'Realistische Fakes',
+  'modi.mode.label': 'Modus',
+  'modi.mode.reversible': 'Umkehrbar (pseudonymisieren)',
+  'modi.mode.reversibleHint': 'Die Platzhalter bleiben in diesem Browser, damit du die Antwort später zurücksetzen kannst.',
+  'modi.mode.final': 'Endgültig (anonymisieren)',
+  'modi.mode.finalHint': 'Es wird nichts gespeichert. Die Antwort lässt sich nicht zurücksetzen.',
+  'modi.generalize': 'Alter und Datum vergröbern',
+  'modi.generalize.hint': 'Alter werden zu Zehnerbereichen (52 → 50–59), volle Daten zu Monat und Jahr.',
+  'modi.final.restoreTitle': 'Zurücksetzen ist aus',
+  'modi.final.restoreBody': 'Der endgültige Modus behält nichts: keine Zuordnung, keinen Schlüssel. Wechsle in den Einstellungen zu „Umkehrbar“, wenn du Antworten zurücksetzen willst.',
+  'modi.preset.label': 'Vorlage',
+  'modi.preset.hint': 'Eine Vorlage schaltet die passenden Erkennungen ein und fügt zusätzliche Muster hinzu.',
+  'modi.preset.none': 'Keine Vorlage',
+  'modi.preset.medical': 'Medizin',
+  'modi.preset.legal': 'Recht',
+  'modi.preset.hr': 'Personal',
+  'modi.preset.developer': 'Entwicklung',
 }

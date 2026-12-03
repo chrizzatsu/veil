@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { anonymize } from '../engine/anonymize'
+import { EMPTY_MAPPING } from '../engine/types'
 import { restore } from '../engine/restore'
 import { detectRegion, LANGUAGES } from '../i18n'
 import { Icon, Logo } from './components/Icon'
@@ -60,10 +61,18 @@ export default function App() {
     ignored: session.ignored,
     ner: model.ner,
     modelReady: model.status.state === 'ready',
+    lang,
   })
 
-  const result = useMemo(() => anonymize(text, spans, session.mapping), [text, spans, session.mapping])
-  const restored = useMemo(() => restore(reply, result.mapping), [reply, result.mapping])
+  const isFinal = settings.mode === 'final'
+
+  const result = useMemo(
+    () => anonymize(text, spans, isFinal ? EMPTY_MAPPING : session.mapping, { style: settings.style }),
+    [text, spans, session.mapping, isFinal, settings.style],
+  )
+  // In final mode nothing is kept: no session, no key, no way back.
+  const keptMapping = isFinal ? EMPTY_MAPPING : result.mapping
+  const restored = useMemo(() => restore(reply, keptMapping), [reply, keptMapping])
   const note = settings.addNote && result.replacements.length > 0 ? t('output.aiNote') : null
 
   const notify = useCallback((message: string) => {
@@ -80,11 +89,11 @@ export default function App() {
 
   const copySafe = useCallback(async () => {
     if (!text.trim()) return
-    session.commit(result.mapping)
+    if (!isFinal) session.commit(result.mapping)
     const value = note ? `${note}\n\n${result.output}` : result.output
     if (await copyText(value)) flashSafe()
     else notify(t('toast.copyFailed'))
-  }, [text, session, result, note, flashSafe, notify, t])
+  }, [text, session, result, note, flashSafe, notify, t, isFinal])
 
   const copyRestored = useCallback(async () => {
     if (!reply.trim()) return
@@ -93,7 +102,7 @@ export default function App() {
   }, [reply, restored, flashRestored, notify, t])
 
   const switchTab = (next: Tab) => {
-    if (next === 'restore') session.commit(result.mapping)
+    if (next === 'restore' && !isFinal) session.commit(result.mapping)
     setTab(next)
   }
 
@@ -110,7 +119,7 @@ export default function App() {
   }, [tab, copySafe, copyRestored])
 
   const newSession = () => {
-    if (result.mapping.entries.length > 0 && !window.confirm(t('session.newConfirm'))) return
+    if (keptMapping.entries.length > 0 && !window.confirm(t('session.newConfirm'))) return
     session.reset()
     setText('')
     setReply('')
@@ -189,11 +198,13 @@ export default function App() {
               </div>
               <div className="workspace__tools">
                 <span className="session" data-testid="session-count">
-                  {t('session.items', { count: result.mapping.entries.length })}
+                  {isFinal ? t('modi.mode.final') : t('session.items', { count: keptMapping.entries.length })}
                 </span>
-                <button type="button" className="btn btn--ghost btn--sm" onClick={() => setKeyOpen(true)}>
-                  <Icon name="key" size={14} /> {t('session.key')}
-                </button>
+                {!isFinal && (
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => setKeyOpen(true)}>
+                    <Icon name="key" size={14} /> {t('session.key')}
+                  </button>
+                )}
                 <button type="button" className="btn btn--ghost btn--sm" onClick={newSession}>
                   <Icon name="refresh" size={14} /> {t('session.new')}
                 </button>
@@ -223,13 +234,16 @@ export default function App() {
                 copied={copiedSafe}
                 notify={notify}
                 onNext={() => switchTab('restore')}
+                preset={settings.preset}
+                onPreset={settings.setPreset}
               />
             ) : (
               <RestoreView
                 reply={reply}
                 setReply={setReply}
                 result={restored}
-                sessionSize={result.mapping.entries.length}
+                sessionSize={keptMapping.entries.length}
+                final={isFinal}
                 onCopy={copyRestored}
                 copied={copiedRestored}
               />
@@ -257,7 +271,7 @@ export default function App() {
         <KeyDialog
           open={keyOpen}
           onClose={() => setKeyOpen(false)}
-          mapping={result.mapping}
+          mapping={keptMapping}
           onImport={session.replace}
           notify={notify}
         />

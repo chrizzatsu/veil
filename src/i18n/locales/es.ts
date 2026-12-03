@@ -152,4 +152,26 @@ export const es: Messages = {
 
   'example.text':
     'Hola Sarah,\n\nuna actualización rápida sobre el acuerdo con Distribuciones Aldaya. Daniel Herrera (daniel.herrera@aldaya.es, +34 612 34 56 78) firmó ayer la oferta. Por favor, envía la factura a Calle de Alcalá 112, 28009 Madrid y usa nuestra cuenta ES91 2100 0418 4502 0005 1332.\n\nEl servidor de pruebas es 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\n¿Puedes redactar un correo de seguimiento amable para Daniel?\n\nUn saludo,\nTomás Navarro',
+
+  // --- modi-vorlagen ---
+  'modi.style.label': 'Reemplazar por',
+  'modi.style.hint': 'Los marcadores como [PERSON_1] son los más claros. Los datos falsos realistas suenan más naturales para la IA; restaurar funciona con ambos.',
+  'modi.style.placeholder': 'Marcadores',
+  'modi.style.realistic': 'Datos falsos realistas',
+  'modi.mode.label': 'Modo',
+  'modi.mode.reversible': 'Reversible (seudonimizar)',
+  'modi.mode.reversibleHint': 'Los marcadores se guardan en este navegador para poder restaurar la respuesta más tarde.',
+  'modi.mode.final': 'Definitivo (anonimizar)',
+  'modi.mode.finalHint': 'No se guarda nada. La respuesta no se puede restaurar.',
+  'modi.generalize': 'Generalizar edades y fechas',
+  'modi.generalize.hint': 'Las edades pasan a rangos de décadas (52 → 50–59) y las fechas completas a mes y año.',
+  'modi.final.restoreTitle': 'La restauración está desactivada',
+  'modi.final.restoreBody': 'El modo definitivo no guarda nada: ni correspondencia ni clave. Cambia a «Reversible» en los ajustes si quieres restaurar respuestas.',
+  'modi.preset.label': 'Plantilla',
+  'modi.preset.hint': 'Una plantilla activa los detectores adecuados y añade patrones adicionales.',
+  'modi.preset.none': 'Sin plantilla',
+  'modi.preset.medical': 'Medicina',
+  'modi.preset.legal': 'Derecho',
+  'modi.preset.hr': 'RR. HH.',
+  'modi.preset.developer': 'Desarrollo',
 }

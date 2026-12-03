@@ -50,7 +50,9 @@ export function parseEntries(raw: unknown): Mapping | null {
     if (
       !e ||
       typeof e.placeholder !== 'string' ||
-      !/^\[[A-Z]+_\d+\]$/.test(e.placeholder) ||
+      e.placeholder.length === 0 ||
+      e.placeholder.length > 200 ||
+      /[<>]/.test(e.placeholder) ||
       typeof e.original !== 'string' ||
       typeof e.key !== 'string' ||
       !isCategory(e.category)
