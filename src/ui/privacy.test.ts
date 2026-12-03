@@ -28,6 +28,6 @@ describe('privacy text', () => {
 describe('links', () => {
   it('points the legal notice at the operator and keeps the site in one constant', () => {
     expect(LINKS.impressum).toBe('https://intellagens.de/impressum')
-    expect(SITE_DISPLAY).toBe('veil.chrizzatsu.com')
+    expect(SITE_DISPLAY).toBe('veiltool.vercel.app')
   })
 })

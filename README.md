@@ -1,6 +1,6 @@
 # Veil
 
-**Don't leak your clients, code or API keys to AI.**
+**Don't leak your clients, code or API keys to AI.** Use it free: **[veiltool.vercel.app](https://veiltool.vercel.app)**
 
 *Deutsch: Kundendaten pseudonymisieren, bevor sie in die KI gehen (DSGVO im Blick). Veil behält einen Schlüssel, deshalb pseudonymisiert es und anonymisiert nicht.*
 

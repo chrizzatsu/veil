@@ -26,3 +26,4 @@ public/vendor
 test-results
 playwright-report
 coverage
+.vercel

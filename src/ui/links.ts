@@ -6,7 +6,7 @@ export const LINKS = {
   /** Operator's legal notice (Impressum). No address or phone number belongs in this repo. */
   impressum: 'https://intellagens.de/impressum',
   /** Placeholder until the final domain is set. Used on the shareable report image. */
-  site: 'https://veil.chrizzatsu.com',
+  site: 'https://veiltool.vercel.app',
 } as const
 
 /** The site address without protocol, for display. */

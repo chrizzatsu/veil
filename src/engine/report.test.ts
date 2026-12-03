@@ -32,7 +32,7 @@ describe('drawReport', () => {
     headline: 'You would have exposed:',
     empty: 'Nothing found',
     footer: 'veil by @chrizzatsu',
-    url: 'veil.chrizzatsu.com',
+    url: 'veiltool.vercel.app',
     categoryName: (c) => `cat-${c}`,
   }
   function mockCtx() {
@@ -60,7 +60,7 @@ describe('drawReport', () => {
     expect(all).toContain('2')
     expect(all).toContain('cat-person')
     expect(all).toContain('veil by @chrizzatsu')
-    expect(all).toContain('veil.chrizzatsu.com')
+    expect(all).toContain('veiltool.vercel.app')
     for (const secret of ['Anna', 'Berg', 'Tom Lee', 'anna@x.com', 'sk-SECRET']) expect(all).not.toContain(secret)
     expect(REPORT_SIZE.width).toBeGreaterThan(0)
   })
