@@ -3,9 +3,10 @@
  * {name} placeholders are filled at runtime. Keep "Veil" untranslated.
  */
 export const en = {
-  'meta.title': 'Veil: hide private data before you paste into AI',
+  'meta.title':
+    'Veil: don’t leak your clients, code or API keys to AI',
   'meta.description':
-    'Swap names, emails, numbers and secrets for placeholders before you paste into ChatGPT, Claude or Gemini, then put them back in the answer. Runs in your browser. Free and open source.',
+    'Don’t leak your clients, code or API keys to ChatGPT, Claude or Gemini. Veil swaps names, emails, IBANs and secrets for placeholders before you paste, then puts them back in the answer. Runs in your browser. Free and open source.',
 
   'nav.how': 'How it works',
   'nav.github': 'GitHub',
@@ -14,9 +15,10 @@ export const en = {
   'nav.settings': 'Settings',
 
   'hero.badge': 'Runs 100% in your browser · Open source',
-  'hero.title': 'Use AI without leaking private data.',
+  'hero.title':
+    'Don’t leak your clients, code or API keys to AI.',
   'hero.subtitle':
-    'Veil swaps names, emails, numbers and secrets for placeholders before you paste into ChatGPT, Claude or Gemini. When the answer comes back, it puts the real details back in. Nothing ever leaves your device.',
+    'Veil swaps names, emails, IBANs and secrets for placeholders before you paste into ChatGPT, Claude or Gemini. When the answer comes back, it puts the real details back in. Nothing ever leaves your device.',
 
   'tabs.hide': 'Hide',
   'tabs.restore': 'Restore',
@@ -154,6 +156,17 @@ export const en = {
 
   'example.text':
     'Hi Sarah,\n\nquick update on the Northwind deal. Daniel Brooks (daniel.brooks@northwind.com, +1 415 555 0134) signed the offer yesterday. Please send the invoice to 221 Baker Street, London and use our account GB82 WEST 1234 5698 7654 32.\n\nThe staging server is 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nCan you draft a friendly follow-up email to Daniel?\n\nBest,\nTom Walker',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Privacy report',
+  'report.headline': 'You would have exposed:',
+  'report.empty': 'Nothing found this time',
+  'report.brand': 'veil by {name}',
+  'report.download': 'Download report (PNG)',
+  'output.downloadPdf': 'Download redacted PDF',
+  'output.pdfFailed': 'Could not create the redacted PDF.',
+  'footer.impressum': 'Impressum / Legal notice',
+  'footer.privacy': 'Privacy',
 }
 
 export type MessageKey = keyof typeof en

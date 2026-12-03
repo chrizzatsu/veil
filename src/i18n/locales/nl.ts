@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const nl: Messages = {
-  'meta.title': 'Veil: verberg privégegevens voordat je ze in AI plakt',
+  'meta.title':
+    'Veil: lek je klanten, code of API-sleutels niet naar AI',
   'meta.description':
-    'Vervang namen, e-mailadressen, nummers en geheimen door plaatshouders voordat je ze in ChatGPT, Claude of Gemini plakt, en zet ze in het antwoord weer terug. Draait in je browser. Gratis en open source.',
+    'Lek je klanten, code of API-sleutels niet naar ChatGPT, Claude of Gemini. Veil vervangt namen, e-mails, IBAN’s en geheimen door plaatshouders voordat je plakt en zet ze terug in het antwoord. Draait in je browser. Gratis en open source.',
 
   'nav.how': 'Hoe het werkt',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const nl: Messages = {
   'nav.settings': 'Instellingen',
 
   'hero.badge': 'Draait 100% in je browser · Open source',
-  'hero.title': 'Gebruik AI zonder privégegevens te lekken.',
+  'hero.title':
+    'Lek je klanten, code of API-sleutels niet naar AI.',
   'hero.subtitle':
-    'Veil vervangt namen, e-mailadressen, nummers en geheimen door plaatshouders voordat je ze in ChatGPT, Claude of Gemini plakt. Komt het antwoord terug, dan zet Veil de echte gegevens weer terug. Er verlaat nooit iets je apparaat.',
+    'Veil vervangt namen, e-mails, IBAN’s en geheimen door plaatshouders voordat je ze in ChatGPT, Claude of Gemini plakt. Komt het antwoord terug, dan zet het de echte gegevens terug. Niets verlaat ooit je apparaat.',
 
   'tabs.hide': 'Verbergen',
   'tabs.restore': 'Herstellen',
@@ -152,4 +154,15 @@ export const nl: Messages = {
 
   'example.text':
     'Hoi Sanne,\n\nsnelle update over de deal met Van Dijk Logistiek. Daan de Vries (daan.devries@vandijk-logistiek.nl, +31 6 12345678) heeft gisteren de offerte getekend. Stuur de factuur alsjeblieft naar Prinsengracht 112, 1015 EA Amsterdam en gebruik onze rekening NL91 ABNA 0417 1643 00.\n\nDe stagingserver is 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nKun jij een vriendelijke vervolgmail aan Daan opstellen?\n\nGroetjes,\nTom Bakker',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Privacyrapport',
+  'report.headline': 'Je had blootgelegd:',
+  'report.empty': 'Dit keer niets gevonden',
+  'report.brand': 'veil door {name}',
+  'report.download': 'Rapport downloaden (PNG)',
+  'output.downloadPdf': 'Geredigeerde PDF downloaden',
+  'output.pdfFailed': 'De geredigeerde PDF kon niet worden gemaakt.',
+  'footer.impressum': 'Colofon (Impressum)',
+  'footer.privacy': 'Privacy',
 }

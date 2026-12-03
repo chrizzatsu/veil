@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const es: Messages = {
-  'meta.title': 'Veil: oculta tus datos privados antes de pegarlos en una IA',
+  'meta.title':
+    'Veil: no filtres tus clientes, código ni claves API a la IA',
   'meta.description':
-    'Cambia nombres, correos, números y secretos por marcadores antes de pegarlos en ChatGPT, Claude o Gemini, y devuélvelos a su sitio en la respuesta. Funciona en tu navegador. Gratis y de código abierto.',
+    'No filtres tus clientes, tu código ni tus claves API a ChatGPT, Claude o Gemini. Veil sustituye nombres, correos, IBAN y secretos por marcadores antes de pegar y los restaura en la respuesta. Funciona en tu navegador. Gratis y de código abierto.',
 
   'nav.how': 'Cómo funciona',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const es: Messages = {
   'nav.settings': 'Ajustes',
 
   'hero.badge': 'Funciona al 100 % en tu navegador · Código abierto',
-  'hero.title': 'Usa la IA sin filtrar datos privados.',
+  'hero.title':
+    'No filtres tus clientes, tu código ni tus claves API a la IA.',
   'hero.subtitle':
-    'Veil cambia nombres, correos, números y secretos por marcadores antes de que pegues el texto en ChatGPT, Claude o Gemini. Cuando llega la respuesta, vuelve a poner los datos reales. Nada sale nunca de tu dispositivo.',
+    'Veil sustituye nombres, correos, IBAN y secretos por marcadores antes de pegarlos en ChatGPT, Claude o Gemini. Cuando llega la respuesta, vuelve a poner los datos reales. Nada sale de tu dispositivo.',
 
   'tabs.hide': 'Ocultar',
   'tabs.restore': 'Restaurar',
@@ -152,4 +154,15 @@ export const es: Messages = {
 
   'example.text':
     'Hola Sarah,\n\nuna actualización rápida sobre el acuerdo con Distribuciones Aldaya. Daniel Herrera (daniel.herrera@aldaya.es, +34 612 34 56 78) firmó ayer la oferta. Por favor, envía la factura a Calle de Alcalá 112, 28009 Madrid y usa nuestra cuenta ES91 2100 0418 4502 0005 1332.\n\nEl servidor de pruebas es 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\n¿Puedes redactar un correo de seguimiento amable para Daniel?\n\nUn saludo,\nTomás Navarro',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Informe de privacidad',
+  'report.headline': 'Habrías expuesto:',
+  'report.empty': 'Esta vez no se encontró nada',
+  'report.brand': 'veil por {name}',
+  'report.download': 'Descargar informe (PNG)',
+  'output.downloadPdf': 'Descargar PDF censurado',
+  'output.pdfFailed': 'No se pudo crear el PDF censurado.',
+  'footer.impressum': 'Aviso legal (Impressum)',
+  'footer.privacy': 'Privacidad',
 }

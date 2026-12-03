@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const it: Messages = {
-  'meta.title': 'Veil: nascondi i dati privati prima di incollarli in un’IA',
+  'meta.title':
+    'Veil: non esporre clienti, codice o chiavi API all’IA',
   'meta.description':
-    'Sostituisci nomi, e-mail, numeri e segreti con segnaposto prima di incollare in ChatGPT, Claude o Gemini, poi rimettili nella risposta. Funziona nel tuo browser. Gratuito e open source.',
+    'Non esporre clienti, codice o chiavi API a ChatGPT, Claude o Gemini. Veil sostituisce nomi, e-mail, IBAN e segreti con segnaposto prima dell’incolla e li rimette nella risposta. Funziona nel browser. Gratuito e open source.',
 
   'nav.how': 'Come funziona',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const it: Messages = {
   'nav.settings': 'Impostazioni',
 
   'hero.badge': '100 % nel tuo browser · Open source',
-  'hero.title': 'Usa l’IA senza esporre dati privati.',
+  'hero.title':
+    'Non esporre clienti, codice o chiavi API all’IA.',
   'hero.subtitle':
-    'Veil sostituisce nomi, e-mail, numeri e segreti con segnaposto prima che tu incolli in ChatGPT, Claude o Gemini. Quando arriva la risposta, rimette i dati reali. Niente lascia mai il tuo dispositivo.',
+    'Veil sostituisce nomi, e-mail, IBAN e segreti con segnaposto prima che li incolli in ChatGPT, Claude o Gemini. Quando arriva la risposta, rimette i dati reali. Niente lascia mai il tuo dispositivo.',
 
   'tabs.hide': 'Nascondi',
   'tabs.restore': 'Ripristina',
@@ -152,4 +154,15 @@ export const it: Messages = {
 
   'example.text':
     'Ciao Sara,\n\naggiornamento rapido sull’accordo con Rinaldi Forniture. Daniele Conti (daniele.conti@rinaldiforniture.it, +39 347 123 4567) ha firmato l’offerta ieri. Per favore invia la fattura a Via Giuseppe Garibaldi 112, 20121 Milano e usa il nostro conto IT60 X054 2811 1010 0000 0123 456.\n\nIl server di staging è 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nPuoi scrivere una bozza di e-mail di follow-up cordiale per Daniele?\n\nUn saluto,\nTommaso Ferrari',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Report sulla privacy',
+  'report.headline': 'Avresti esposto:',
+  'report.empty': 'Questa volta non è stato trovato nulla',
+  'report.brand': 'veil di {name}',
+  'report.download': 'Scarica il report (PNG)',
+  'output.downloadPdf': 'Scarica il PDF oscurato',
+  'output.pdfFailed': 'Impossibile creare il PDF oscurato.',
+  'footer.impressum': 'Note legali (Impressum)',
+  'footer.privacy': 'Privacy',
 }

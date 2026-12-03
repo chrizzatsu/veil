@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const zh: Messages = {
-  'meta.title': 'Veil：粘贴到 AI 之前，先隐藏隐私数据',
+  'meta.title':
+    'Veil：别把客户、代码和 API 密钥泄露给 AI',
   'meta.description':
-    '在粘贴到 ChatGPT、Claude 或 Gemini 之前，把姓名、邮箱、号码和密钥替换成占位符，并在回答中还原。在浏览器本地运行。免费开源。',
+    '别把客户信息、代码和 API 密钥泄露给 ChatGPT、Claude 或 Gemini。Veil 在你粘贴前把姓名、邮箱、IBAN 和机密替换为占位符，并在回答中还原。在浏览器中运行，免费开源。',
 
   'nav.how': '工作原理',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const zh: Messages = {
   'nav.settings': '设置',
 
   'hero.badge': '100% 在浏览器中运行 · 开源',
-  'hero.title': '放心使用 AI，不泄露隐私数据。',
+  'hero.title':
+    '别把客户、代码和 API 密钥泄露给 AI。',
   'hero.subtitle':
-    '在你粘贴到 ChatGPT、Claude 或 Gemini 之前，Veil 会把姓名、邮箱、号码和密钥替换成占位符。回答返回后，再把真实信息还原回去。你的数据始终不会离开你的设备。',
+    'Veil 会在你粘贴到 ChatGPT、Claude 或 Gemini 之前，把姓名、邮箱、IBAN 和机密替换为占位符。回答返回后，它会把真实信息还原。任何内容都不会离开你的设备。',
 
   'tabs.hide': '隐藏',
   'tabs.restore': '还原',
@@ -152,4 +154,15 @@ export const zh: Messages = {
 
   'example.text':
     '小林你好，\n\n简单同步一下和华信科技的合作进展。王磊（wang.lei@huaxin-tech.com.cn，+86 138 0013 8000）昨天已经签署了报价单。请把发票寄到上海市浦东新区世纪大道100号，邮编200120，并使用我们的账户 GB82 WEST 1234 5698 7654 32。\n\n测试服务器是 10.0.4.17，API key 是 sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0。\n\n你能帮我给王磊起草一封友好的跟进邮件吗？\n\n此致\n李明',
+
+  // --- bericht-pdf-recht ---
+  'report.title': '隐私报告',
+  'report.headline': '你本来会泄露：',
+  'report.empty': '这次没有发现',
+  'report.brand': 'veil by {name}',
+  'report.download': '下载报告（PNG）',
+  'output.downloadPdf': '下载已涂黑的 PDF',
+  'output.pdfFailed': '无法生成已涂黑的 PDF。',
+  'footer.impressum': '法律声明（Impressum）',
+  'footer.privacy': '隐私',
 }

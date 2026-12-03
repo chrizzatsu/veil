@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const pl: Messages = {
-  'meta.title': 'Veil: ukryj prywatne dane, zanim wkleisz je do AI',
+  'meta.title':
+    'Veil: nie wyciekaj klientów, kodu ani kluczy API do AI',
   'meta.description':
-    'Zamień imiona, e-maile, numery i hasła na znaczniki, zanim wkleisz tekst do ChatGPT, Claude lub Gemini, a potem przywróć je w odpowiedzi. Działa w Twojej przeglądarce. Za darmo i open source.',
+    'Nie wyciekaj klientów, kodu ani kluczy API do ChatGPT, Claude czy Gemini. Veil zamienia imiona, e-maile, IBAN-y i sekrety na symbole zastępcze przed wklejeniem, a w odpowiedzi przywraca je z powrotem. Działa w przeglądarce. Darmowy i open source.',
 
   'nav.how': 'Jak to działa',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const pl: Messages = {
   'nav.settings': 'Ustawienia',
 
   'hero.badge': 'Działa w 100% w Twojej przeglądarce · Open source',
-  'hero.title': 'Korzystaj z AI bez wycieku prywatnych danych.',
+  'hero.title':
+    'Nie wyciekaj klientów, kodu ani kluczy API do AI.',
   'hero.subtitle':
-    'Veil zamienia imiona, e-maile, numery i hasła na znaczniki, zanim wkleisz tekst do ChatGPT, Claude lub Gemini. Gdy wróci odpowiedź, przywraca prawdziwe dane. Nic nigdy nie opuszcza Twojego urządzenia.',
+    'Veil zamienia imiona, e-maile, IBAN-y i sekrety na symbole zastępcze, zanim wkleisz tekst do ChatGPT, Claude lub Gemini. Gdy wraca odpowiedź, przywraca prawdziwe dane. Nic nie opuszcza Twojego urządzenia.',
 
   'tabs.hide': 'Ukryj',
   'tabs.restore': 'Przywróć',
@@ -152,4 +154,15 @@ export const pl: Messages = {
 
   'example.text':
     'Cześć Kasiu,\n\nkrótka aktualizacja w sprawie umowy z Nowak Logistyka. Tomasz Kowalski (tomasz.kowalski@nowak-logistyka.pl, +48 601 234 567) podpisał wczoraj ofertę. Wyślij proszę fakturę na adres ul. Marszałkowska 112, 00-017 Warszawa i użyj naszego konta PL61 1090 1014 0000 0712 1981 2874.\n\nSerwer testowy to 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nCzy możesz napisać uprzejmego e-maila z przypomnieniem do Tomasza?\n\nPozdrawiam,\nMarek Wiśniewski',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Raport prywatności',
+  'report.headline': 'Ujawnił(a)byś:',
+  'report.empty': 'Tym razem nic nie znaleziono',
+  'report.brand': 'veil od {name}',
+  'report.download': 'Pobierz raport (PNG)',
+  'output.downloadPdf': 'Pobierz zaczerniony PDF',
+  'output.pdfFailed': 'Nie udało się utworzyć zaczernionego PDF.',
+  'footer.impressum': 'Impressum / Nota prawna',
+  'footer.privacy': 'Prywatność',
 }

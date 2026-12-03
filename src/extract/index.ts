@@ -1,3 +1,5 @@
+import type { PdfTextItem } from './pdfLayout'
+
 export interface OcrWord {
   readonly start: number
   readonly end: number
@@ -9,6 +11,8 @@ export interface Extracted {
   readonly kind: 'text' | 'pdf' | 'docx' | 'image'
   readonly name: string
   /** Only for images: where each word sits, so we can black it out. */
+  /** Only for PDFs: original bytes and text positions, to export a redacted copy. */
+  readonly pdf?: { readonly data: Uint8Array; readonly items: readonly PdfTextItem[] }
   readonly image?: { readonly url: string; readonly width: number; readonly height: number; readonly words: readonly OcrWord[] }
 }
 
@@ -28,7 +32,8 @@ export async function extractFile(file: File, ocrLang: string, onProgress: Progr
 
   if (type === 'application/pdf' || /\.pdf$/i.test(name)) {
     const { extractPdf } = await import('./pdf')
-    return { text: await extractPdf(file, onProgress), kind: 'pdf', name }
+    const pdf = await extractPdf(file, onProgress)
+    return { text: pdf.text, kind: 'pdf', name, pdf: { data: pdf.data, items: pdf.items } }
   }
   if (/\.docx$/i.test(name) || type.includes('wordprocessingml')) {
     const { extractDocx } = await import('./docx')

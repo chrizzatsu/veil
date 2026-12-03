@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const pt: Messages = {
-  'meta.title': 'Veil: oculta os teus dados privados antes de os colares numa IA',
+  'meta.title':
+    'Veil: não exponhas clientes, código ou chaves de API à IA',
   'meta.description':
-    'Troca nomes, e-mails, números e segredos por marcadores antes de colares no ChatGPT, Claude ou Gemini, e repõe-os na resposta. Funciona no teu navegador. Gratuito e de código aberto.',
+    'Não exponhas clientes, código ou chaves de API ao ChatGPT, Claude ou Gemini. O Veil troca nomes, e-mails, IBAN e segredos por marcadores antes de colares e repõe-nos na resposta. Corre no teu navegador. Grátis e de código aberto.',
 
   'nav.how': 'Como funciona',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const pt: Messages = {
   'nav.settings': 'Definições',
 
   'hero.badge': '100 % no teu navegador · Código aberto',
-  'hero.title': 'Usa IA sem expor dados privados.',
+  'hero.title':
+    'Não exponhas clientes, código ou chaves de API à IA.',
   'hero.subtitle':
-    'O Veil troca nomes, e-mails, números e segredos por marcadores antes de colares no ChatGPT, Claude ou Gemini. Quando a resposta chega, repõe os dados reais. Nada sai alguma vez do teu dispositivo.',
+    'O Veil troca nomes, e-mails, IBAN e segredos por marcadores antes de os colares no ChatGPT, Claude ou Gemini. Quando a resposta chega, repõe os dados reais. Nada sai do teu dispositivo.',
 
   'tabs.hide': 'Ocultar',
   'tabs.restore': 'Restaurar',
@@ -152,4 +154,15 @@ export const pt: Messages = {
 
   'example.text':
     'Olá Sara,\n\nponto de situação rápido sobre o negócio com a Atlântida Logística. O Daniel Ferreira (daniel.ferreira@atlantida-logistica.pt, +351 912 345 678) assinou a proposta ontem. Por favor, envia a fatura para a Rua Augusta 112, 1100-053 Lisboa e usa a nossa conta PT50 0002 0123 1234 5678 9015 4.\n\nO servidor de testes é 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nConsegues redigir um e-mail de seguimento simpático para o Daniel?\n\nCumprimentos,\nTiago Almeida',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Relatório de privacidade',
+  'report.headline': 'Terias exposto:',
+  'report.empty': 'Nada encontrado desta vez',
+  'report.brand': 'veil por {name}',
+  'report.download': 'Descarregar relatório (PNG)',
+  'output.downloadPdf': 'Descarregar PDF com tarjas',
+  'output.pdfFailed': 'Não foi possível criar o PDF com tarjas.',
+  'footer.impressum': 'Aviso legal (Impressum)',
+  'footer.privacy': 'Privacidade',
 }

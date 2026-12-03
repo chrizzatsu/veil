@@ -5,6 +5,7 @@ import type { Span } from '../../engine/types'
 import { extractFile, FileTooLargeError, UnsupportedFileError, type Extracted } from '../../extract'
 import { Editor } from '../components/Editor'
 import { Icon } from '../components/Icon'
+import { ReportCard } from '../components/ReportCard'
 import { ItemsList, type ItemRow } from '../components/ItemsList'
 import { ModelChip } from '../components/ModelChip'
 import { SafeOutput } from '../components/OutputView'
@@ -40,6 +41,7 @@ export function HideView(props: HideViewProps) {
   const [dragging, setDragging] = useState(false)
   const [file, setFile] = useState<FileState>({ state: 'idle' })
   const [image, setImage] = useState<Extracted['image'] | null>(null)
+  const [pdf, setPdf] = useState<Extracted['pdf'] | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const editorRef = useRef<HTMLTextAreaElement>(null)
 
@@ -50,6 +52,7 @@ export function HideView(props: HideViewProps) {
         const extracted = await extractFile(f, lang, (p) => setFile({ state: 'reading', name: f.name, progress: p }))
         setText(extracted.text)
         setImage(extracted.image ?? null)
+        setPdf(extracted.pdf ?? null)
       } catch (error: unknown) {
         if (error instanceof UnsupportedFileError) notify(t('input.fileUnsupported'))
         else if (error instanceof FileTooLargeError) notify(t('input.fileTooLarge'))
@@ -108,6 +111,21 @@ export function HideView(props: HideViewProps) {
     setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
 
+  const downloadPdf = async () => {
+    if (!pdf) return
+    try {
+      const { redactPdf, domCanvas } = await import('../../extract/pdfRedact')
+      const bytes = await redactPdf(pdf.data, pdf.items, spans, { createCanvas: domCanvas })
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' }))
+      a.download = 'veil-redacted.pdf'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+    } catch {
+      notify(t('output.pdfFailed'))
+    }
+  }
+
   return (
     <div className="hide">
       <div className="panes">
@@ -156,6 +174,7 @@ export function HideView(props: HideViewProps) {
                   onClick={() => {
                     setText('')
                     setImage(null)
+                    setPdf(null)
                     editorRef.current?.focus()
                   }}
                 >
@@ -184,6 +203,7 @@ export function HideView(props: HideViewProps) {
                 setText(v)
                 // OCR word positions only match the original text.
                 if (image) setImage(null)
+                if (pdf) setPdf(null)
               }}
               spans={spans}
               placeholder={t('input.placeholder')}
@@ -234,6 +254,11 @@ export function HideView(props: HideViewProps) {
                   <Icon name="download" size={14} /> {t('output.downloadImage')}
                 </button>
               )}
+              {pdf && result.replacements.length > 0 && (
+                <button type="button" className="btn btn--ghost btn--sm" onClick={downloadPdf} data-testid="download-pdf">
+                  <Icon name="download" size={14} /> {t('output.downloadPdf')}
+                </button>
+              )}
               <button
                 type="button"
                 className={`btn btn--primary btn--sm${props.copied ? ' is-done' : ''}`}
@@ -269,6 +294,8 @@ export function HideView(props: HideViewProps) {
           </footer>
         </section>
       </div>
+
+      <ReportCard result={result} />
 
       <ItemsList rows={rows} ignored={props.ignored} onIgnore={props.onIgnore} onUnignore={props.onUnignore} />
     </div>

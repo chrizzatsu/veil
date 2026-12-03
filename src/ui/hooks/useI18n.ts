@@ -24,6 +24,9 @@ export function useI18nState(): I18n {
       setMessages(m)
       document.documentElement.lang = lang
       document.title = m['meta.title']
+      setMeta('meta[name="description"]', m['meta.description'])
+      setMeta('meta[property="og:title"]', m['meta.title'])
+      setMeta('meta[property="og:description"]', m['meta.description'])
     })
     return () => {
       cancelled = true
@@ -41,6 +44,10 @@ export function useI18nState(): I18n {
     }),
     [lang, messages],
   )
+}
+
+function setMeta(selector: string, content: string) {
+  document.querySelector(selector)?.setAttribute('content', content)
 }
 
 function safeGet(key: string): string | null {

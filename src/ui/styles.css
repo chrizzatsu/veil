@@ -1360,3 +1360,40 @@ main {
     scroll-behavior: auto !important;
   }
 }
+
+/* ───────────── Report card, privacy text, footer button ───────────── */
+.report {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 14px 20px;
+  font-size: 14px;
+}
+
+.footer__links .link {
+  color: var(--text-2);
+  font-size: inherit;
+}
+
+.footer__links .link:hover {
+  color: var(--text);
+}
+
+.prose h3 {
+  font-size: 14px;
+  margin: 18px 0 6px;
+}
+
+.prose h3:first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+  margin: 0 0 8px;
+}

@@ -4,6 +4,7 @@ import { restore } from '../engine/restore'
 import { detectRegion, LANGUAGES } from '../i18n'
 import { Icon, Logo } from './components/Icon'
 import { KeyDialog } from './components/KeyDialog'
+import { PrivacyDialog } from './components/PrivacyDialog'
 import { SettingsDialog } from './components/SettingsDialog'
 import { useDetection } from './hooks/useDetection'
 import { I18nContext, useI18nState } from './hooks/useI18n'
@@ -49,6 +50,7 @@ export default function App() {
   const [reply, setReply] = useState('')
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [keyOpen, setKeyOpen] = useState(false)
+  const [privacyOpen, setPrivacyOpen] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const [copiedSafe, flashSafe] = useFlag()
   const [copiedRestored, flashRestored] = useFlag()
@@ -240,7 +242,7 @@ export default function App() {
           <Proof />
           <Faq />
         </main>
-        <Footer />
+        <Footer onPrivacy={() => setPrivacyOpen(true)} />
 
         <SettingsDialog
           open={settingsOpen}
@@ -254,6 +256,7 @@ export default function App() {
             window.location.reload()
           }}
         />
+        <PrivacyDialog open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
         <KeyDialog
           open={keyOpen}
           onClose={() => setKeyOpen(false)}

@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const ja: Messages = {
-  'meta.title': 'Veil: AIに貼り付ける前に、個人情報を隠そう',
+  'meta.title':
+    'Veil: 顧客情報・コード・APIキーをAIに漏らさない',
   'meta.description':
-    'ChatGPT、Claude、Geminiに貼り付ける前に、名前・メール・番号・機密情報をプレースホルダーに置き換え、回答の中で元に戻せます。ブラウザ内で動作。無料のオープンソースです。',
+    '顧客情報、コード、APIキーをChatGPT・Claude・Geminiに漏らさない。Veilは貼り付け前に名前、メール、IBAN、秘密情報をプレースホルダーに置き換え、回答の中で元に戻します。ブラウザ内で動作。無料のオープンソース。',
 
   'nav.how': '使い方',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const ja: Messages = {
   'nav.settings': '設定',
 
   'hero.badge': '100%ブラウザ内で動作 · オープンソース',
-  'hero.title': '個人情報を漏らさず、AIを使おう。',
+  'hero.title':
+    '顧客情報・コード・APIキーをAIに漏らさない。',
   'hero.subtitle':
-    'Veilは、ChatGPT、Claude、Geminiに貼り付ける前に、名前・メール・番号・機密情報をプレースホルダーに置き換えます。回答が返ってきたら、本当の情報を元に戻します。データがお使いの端末から外に出ることはありません。',
+    'VeilはChatGPT・Claude・Geminiに貼り付ける前に、名前、メール、IBAN、秘密情報をプレースホルダーに置き換えます。回答が返ってきたら本当の情報に戻します。データがお使いの端末から出ることはありません。',
 
   'tabs.hide': '隠す',
   'tabs.restore': '復元',
@@ -152,4 +154,15 @@ export const ja: Messages = {
 
   'example.text':
     '佐藤さん、\n\n山田商事の件について、簡単にご報告します。田中 健太さん（kenta.tanaka@yamada-shoji.co.jp、+81 90 1234 5678）が、昨日お見積りに署名されました。請求書は〒100-0005 東京都千代田区丸の内1-9-1 宛てにお送りいただき、当社の口座 GB82 WEST 1234 5698 7654 32 をご利用ください。\n\nステージングサーバーは 10.0.4.17、API key は sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0 です。\n\n田中さんへの丁寧なフォローアップメールの下書きをお願いできますか？\n\nよろしくお願いいたします。\n鈴木 翔太',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'プライバシーレポート',
+  'report.headline': '漏れていたかもしれない情報：',
+  'report.empty': '今回は見つかりませんでした',
+  'report.brand': 'veil by {name}',
+  'report.download': 'レポートをダウンロード（PNG）',
+  'output.downloadPdf': '黒塗りPDFをダウンロード',
+  'output.pdfFailed': '黒塗りPDFを作成できませんでした。',
+  'footer.impressum': '運営者情報（Impressum）',
+  'footer.privacy': 'プライバシー',
 }

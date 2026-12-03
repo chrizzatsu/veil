@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const tr: Messages = {
-  'meta.title': 'Veil: Yapay zekaya yapıştırmadan önce özel verilerini gizle',
+  'meta.title':
+    'Veil: müşterilerini, kodunu ve API anahtarlarını yapay zekaya sızdırma',
   'meta.description':
-    'ChatGPT, Claude veya Gemini’ye yapıştırmadan önce adları, e-postaları, numaraları ve gizli bilgileri yer tutucularla değiştir, cevapta da geri yerine koy. Tarayıcında çalışır. Ücretsiz ve açık kaynak.',
+    'Müşterilerini, kodunu ve API anahtarlarını ChatGPT, Claude veya Gemini’ye sızdırma. Veil yapıştırmadan önce adları, e-postaları, IBAN’ları ve sırları yer tutucularla değiştirir, yanıtta geri koyar. Tarayıcında çalışır. Ücretsiz ve açık kaynak.',
 
   'nav.how': 'Nasıl çalışır',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const tr: Messages = {
   'nav.settings': 'Ayarlar',
 
   'hero.badge': '%100 tarayıcında çalışır · Açık kaynak',
-  'hero.title': 'Özel verilerini sızdırmadan yapay zekayı kullan.',
+  'hero.title':
+    'Müşterilerini, kodunu ve API anahtarlarını yapay zekaya sızdırma.',
   'hero.subtitle':
-    'Veil, ChatGPT, Claude veya Gemini’ye yapıştırmadan önce adları, e-postaları, numaraları ve gizli bilgileri yer tutucularla değiştirir. Cevap geldiğinde gerçek bilgileri geri koyar. Hiçbir şey cihazından dışarı çıkmaz.',
+    'Veil, ChatGPT, Claude veya Gemini’ye yapıştırmadan önce adları, e-postaları, IBAN’ları ve sırları yer tutucularla değiştirir. Yanıt gelince gerçek bilgileri geri koyar. Hiçbir şey cihazından çıkmaz.',
 
   'tabs.hide': 'Gizle',
   'tabs.restore': 'Geri yükle',
@@ -152,4 +154,15 @@ export const tr: Messages = {
 
   'example.text':
     'Merhaba Elif,\n\nYıldız Lojistik anlaşmasıyla ilgili kısa bir güncelleme. Mehmet Demir (mehmet.demir@yildizlojistik.com.tr, +90 532 123 45 67) teklifi dün imzaladı. Lütfen faturayı Atatürk Caddesi No: 112, 34710 Kadıköy/İstanbul adresine gönder ve hesabımız TR33 0006 1005 1978 6457 8413 26’yı kullan.\n\nTest sunucusu 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nMehmet’e samimi bir takip e-postası hazırlayabilir misin?\n\nSevgiler,\nCan Yılmaz',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Gizlilik raporu',
+  'report.headline': 'Şunları ifşa edecektin:',
+  'report.empty': 'Bu sefer bir şey bulunamadı',
+  'report.brand': 'veil – {name}',
+  'report.download': 'Raporu indir (PNG)',
+  'output.downloadPdf': 'Karartılmış PDF’yi indir',
+  'output.pdfFailed': 'Karartılmış PDF oluşturulamadı.',
+  'footer.impressum': 'Impressum / Yasal bilgi',
+  'footer.privacy': 'Gizlilik',
 }

@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const de: Messages = {
-  'meta.title': 'Veil: Private Daten verbergen, bevor du sie in eine KI einfügst',
+  'meta.title':
+    'Veil: Kundendaten pseudonymisieren, bevor sie in die KI gehen (DSGVO)',
   'meta.description':
-    'Ersetze Namen, E-Mails, Nummern und Geheimnisse durch Platzhalter, bevor du sie in ChatGPT, Claude oder Gemini einfügst, und setze sie in der Antwort wieder ein. Läuft in deinem Browser. Kostenlos und Open Source.',
+    'DSGVO im Blick beim Arbeiten mit ChatGPT, Claude oder Gemini: Veil pseudonymisiert Namen, E-Mails, IBANs und Zugangsdaten direkt im Browser, bevor du sie einfügst, und setzt sie in der Antwort wieder ein. Kostenlos und Open Source.',
 
   'nav.how': 'So funktioniert es',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const de: Messages = {
   'nav.settings': 'Einstellungen',
 
   'hero.badge': 'Läuft zu 100 % in deinem Browser · Open Source',
-  'hero.title': 'KI nutzen, ohne private Daten preiszugeben.',
+  'hero.title':
+    'DSGVO im Blick: Kundendaten pseudonymisieren, bevor sie in die KI gehen.',
   'hero.subtitle':
-    'Veil ersetzt Namen, E-Mails, Nummern und Geheimnisse durch Platzhalter, bevor du sie in ChatGPT, Claude oder Gemini einfügst. Wenn die Antwort zurückkommt, setzt es die echten Angaben wieder ein. Nichts verlässt jemals dein Gerät.',
+    'Veil pseudonymisiert Namen, E-Mails, IBANs und Zugangsdaten durch Platzhalter, bevor du sie in ChatGPT, Claude oder Gemini einfügst. Mit deinem Schlüssel setzt es in der Antwort die echten Angaben wieder ein. Nichts verlässt jemals dein Gerät.',
 
   'tabs.hide': 'Verbergen',
   'tabs.restore': 'Wiederherstellen',
@@ -152,4 +154,15 @@ export const de: Messages = {
 
   'example.text':
     'Hallo Sarah,\n\nkurzes Update zum Deal mit Brandt Logistik. Daniel Weber (daniel.weber@brandt-logistik.de, +49 30 55570134) hat das Angebot gestern unterschrieben. Bitte schick die Rechnung an Friedrichstraße 112, 10117 Berlin und nutze unser Konto DE89 3704 0044 0532 0130 00.\n\nDer Staging-Server ist 10.0.4.17, API-Key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nKannst du eine freundliche Follow-up-Mail an Daniel entwerfen?\n\nViele Grüße\nTom Becker',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Datenschutz-Bericht',
+  'report.headline': 'Du hättest preisgegeben:',
+  'report.empty': 'Diesmal nichts gefunden',
+  'report.brand': 'veil von {name}',
+  'report.download': 'Bericht herunterladen (PNG)',
+  'output.downloadPdf': 'Geschwärztes PDF herunterladen',
+  'output.pdfFailed': 'Das geschwärzte PDF konnte nicht erstellt werden.',
+  'footer.impressum': 'Impressum',
+  'footer.privacy': 'Datenschutz',
 }

@@ -68,7 +68,7 @@ export function Faq() {
   )
 }
 
-export function Footer() {
+export function Footer({ onPrivacy }: { readonly onPrivacy: () => void }) {
   const { t } = useT()
   return (
     <footer className="footer">
@@ -84,6 +84,12 @@ export function Footer() {
         <a className="btn btn--secondary btn--sm" href={LINKS.author} target="_blank" rel="noreferrer">
           <Icon name="xLogo" size={13} /> {t('footer.follow')}
         </a>
+        <a href={LINKS.impressum} target="_blank" rel="noreferrer">
+          {t('footer.impressum')}
+        </a>
+        <button type="button" className="link" onClick={onPrivacy} data-testid="privacy-link">
+          {t('footer.privacy')}
+        </button>
         <a href={LINKS.repo} target="_blank" rel="noreferrer" aria-label="GitHub">
           <Icon name="github" size={18} />
         </a>

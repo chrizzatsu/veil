@@ -1,9 +1,10 @@
 import type { Messages } from './en'
 
 export const fr: Messages = {
-  'meta.title': 'Veil : masquez vos données privées avant de les coller dans une IA',
+  'meta.title':
+    'Veil : ne divulguez pas vos clients, votre code ou vos clés API à l’IA',
   'meta.description':
-    'Remplacez noms, e-mails, numéros et secrets par des marqueurs avant de coller dans ChatGPT, Claude ou Gemini, puis remettez-les dans la réponse. Fonctionne dans votre navigateur. Gratuit et open source.',
+    'Ne divulguez pas vos clients, votre code ou vos clés API à ChatGPT, Claude ou Gemini. Veil remplace noms, e-mails, IBAN et secrets par des marqueurs avant le collage, puis les remet dans la réponse. Fonctionne dans votre navigateur. Gratuit et open source.',
 
   'nav.how': 'Comment ça marche',
   'nav.github': 'GitHub',
@@ -12,9 +13,10 @@ export const fr: Messages = {
   'nav.settings': 'Réglages',
 
   'hero.badge': '100 % dans votre navigateur · Open source',
-  'hero.title': 'Utilisez l’IA sans exposer vos données privées.',
+  'hero.title':
+    'Ne divulguez pas vos clients, votre code ni vos clés API à l’IA.',
   'hero.subtitle':
-    'Veil remplace noms, e-mails, numéros et secrets par des marqueurs avant que vous colliez dans ChatGPT, Claude ou Gemini. Quand la réponse arrive, il remet les vraies informations. Rien ne quitte jamais votre appareil.',
+    'Veil remplace noms, e-mails, IBAN et secrets par des marqueurs avant que vous les collez dans ChatGPT, Claude ou Gemini. Quand la réponse revient, il remet les vraies informations. Rien ne quitte jamais votre appareil.',
 
   'tabs.hide': 'Masquer',
   'tabs.restore': 'Restaurer',
@@ -152,4 +154,15 @@ export const fr: Messages = {
 
   'example.text':
     'Bonjour Sarah,\n\nun point rapide sur le dossier Maison Delmas. Daniel Moreau (daniel.moreau@delmas.fr, +33 6 12 34 56 78) a signé l’offre hier. Merci d’envoyer la facture au 14 rue de Rivoli, 75004 Paris et d’utiliser notre compte FR14 2004 1010 0505 0001 3M02 606.\n\nLe serveur de préproduction est 10.0.4.17, API key sk-proj-4fKx9TQm2LbV8nRwZ3yPdA7cE1hJ6sU0.\n\nPeux-tu rédiger un e-mail de relance sympathique pour Daniel ?\n\nCordialement,\nThomas Lefèvre',
+
+  // --- bericht-pdf-recht ---
+  'report.title': 'Rapport de confidentialité',
+  'report.headline': 'Vous auriez exposé :',
+  'report.empty': 'Rien trouvé cette fois',
+  'report.brand': 'veil par {name}',
+  'report.download': 'Télécharger le rapport (PNG)',
+  'output.downloadPdf': 'Télécharger le PDF caviardé',
+  'output.pdfFailed': 'Impossible de créer le PDF caviardé.',
+  'footer.impressum': 'Mentions légales (Impressum)',
+  'footer.privacy': 'Confidentialité',
 }

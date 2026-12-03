@@ -1,27 +1,13 @@
-import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist'
 import type { ProgressFn } from './index'
+import type { PdfLayout } from './pdfRedact'
+import { extractPdfLayout } from './pdfRedact'
 
-GlobalWorkerOptions.workerSrc = '/vendor/pdfjs/pdf.worker.min.mjs'
-
-interface TextItemLike {
-  readonly str?: string
-  readonly hasEOL?: boolean
+export interface PdfExtraction extends PdfLayout {
+  /** Original bytes, kept in memory so a redacted copy can be rendered later. */
+  readonly data: Uint8Array
 }
 
-export async function extractPdf(file: File, onProgress: ProgressFn): Promise<string> {
+export async function extractPdf(file: File, onProgress: ProgressFn): Promise<PdfExtraction> {
   const data = new Uint8Array(await file.arrayBuffer())
-  const pdf = await getDocument({ data }).promise
-  const pages: string[] = []
-  for (let i = 1; i <= pdf.numPages; i++) {
-    const page = await pdf.getPage(i)
-    const content = await page.getTextContent()
-    const text = (content.items as TextItemLike[])
-      .map((item) => (item.str ?? '') + (item.hasEOL ? '\n' : ''))
-      .join('')
-      .replace(/[ \t]+\n/g, '\n')
-    pages.push(text.trim())
-    onProgress(i / pdf.numPages)
-  }
-  await pdf.cleanup()
-  return pages.join('\n\n')
+  return { ...(await extractPdfLayout(data, onProgress)), data }
 }
