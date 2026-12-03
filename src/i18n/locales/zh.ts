@@ -105,7 +105,7 @@ export const zh: Messages = {
   'settings.allowHint': '每行一个：你自己的公司、公开名称、产品名称。',
   'settings.country': '电话号码的默认国家/地区',
   'settings.remember': '在此浏览器中记住会话',
-  'settings.rememberHint': '默认关闭。开启后，密钥会保存在此浏览器的本地存储中，刷新页面后仍可还原回答。',
+  'settings.rememberHint': '默认关闭。开启后，包含原始数据的密钥会以未加密形式保存在此浏览器的本地存储中，以便刷新后恢复回答。请勿在共用电脑上开启。如需安全保存密钥，请使用加密的密钥文件。',
   'settings.model': '智能姓名识别',
   'settings.modelRemove': '删除已下载的模型',
 

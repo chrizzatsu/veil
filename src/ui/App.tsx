@@ -235,7 +235,7 @@ export default function App() {
                 onCopy={copySafe}
                 copied={copiedSafe}
                 notify={notify}
-                onNext={() => switchTab('restore')}
+                onNext={isFinal ? undefined : () => switchTab('restore')}
                 preset={settings.preset}
                 onPreset={settings.setPreset}
               />

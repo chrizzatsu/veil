@@ -105,7 +105,7 @@ export const nl: Messages = {
   'settings.allowHint': 'Eén per regel: je eigen bedrijf, openbare namen, productnamen.',
   'settings.country': 'Standaardland voor telefoonnummers',
   'settings.remember': 'Onthoud de sessie in deze browser',
-  'settings.rememberHint': 'Standaard uit. Als dit aan staat, wordt de sleutel in de lokale opslag van deze browser bewaard, zodat je antwoorden na een herlaad kunt herstellen.',
+  'settings.rememberHint': 'Standaard uit. Indien aan, wordt de sleutel, inclusief de originele waarden, onversleuteld in de lokale opslag van deze browser bewaard zodat je antwoorden na herladen kunt herstellen. Niet aanzetten op gedeelde computers. Bewaar de sleutel veilig met het versleutelde sleutelbestand.',
   'settings.model': 'Slimme naamherkenning',
   'settings.modelRemove': 'Gedownload model verwijderen',
 

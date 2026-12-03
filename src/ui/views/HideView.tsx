@@ -31,7 +31,7 @@ interface HideViewProps {
   readonly onCopy: () => void
   readonly copied: boolean
   readonly notify: (message: string) => void
-  readonly onNext: () => void
+  readonly onNext?: () => void
   readonly preset: PresetChoice
   readonly onPreset: (p: PresetChoice) => void
 }
@@ -291,7 +291,7 @@ export function HideView(props: HideViewProps) {
               <span className="switch__track" />
               <span>{t('output.addNote')}</span>
             </label>
-            {props.copied && (
+            {props.copied && props.onNext && (
               <button type="button" className="link" onClick={props.onNext}>
                 {t('output.next')} <Icon name="arrowRight" size={13} />
               </button>

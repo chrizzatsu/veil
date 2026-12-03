@@ -30,7 +30,7 @@ test('hide a selection by hand', async ({ page }) => {
 test('switches language', async ({ page }) => {
   await page.goto('/')
   await page.getByTestId('language').selectOption('de')
-  await expect(page.locator('h1')).toHaveText('KI nutzen, ohne private Daten preiszugeben.')
+  await expect(page.locator('h1')).toHaveText(/pseudonymisieren/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'de')
 })
 

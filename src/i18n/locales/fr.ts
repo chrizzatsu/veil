@@ -105,7 +105,7 @@ export const fr: Messages = {
   'settings.allowHint': 'Un par ligne : votre propre entreprise, noms publics, noms de produits.',
   'settings.country': 'Pays par défaut pour les numéros de téléphone',
   'settings.remember': 'Mémoriser la session dans ce navigateur',
-  'settings.rememberHint': 'Désactivé par défaut. Si activé, la clé est conservée dans le stockage local de ce navigateur pour restaurer les réponses après un rechargement.',
+  'settings.rememberHint': 'Désactivé par défaut. Si activé, la clé, avec les valeurs d’origine, est stockée non chiffrée dans le stockage local de ce navigateur pour restaurer les réponses après un rechargement. Ne l’activez pas sur un ordinateur partagé. Pour conserver la clé en sécurité, utilisez le fichier de clé chiffré.',
   'settings.model': 'Détection intelligente des noms',
   'settings.modelRemove': 'Supprimer le modèle téléchargé',
 

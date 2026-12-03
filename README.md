@@ -19,7 +19,7 @@ Everything runs in your browser. No server, no account, no tracking. Your text n
 - **Modes:** *reversible* (pseudonymize, default) or *final* (nothing is stored, answers cannot be restored, optional generalizing of ages and dates).
 - **Templates:** Medical, Legal, HR and Developer switch on fitting detectors and extra patterns (checksum-validated German health insurance, tax ID and social security numbers, case numbers, .env secrets, DB URLs, private IPs, internal hosts).
 - **Your rules:** words to always hide, words to never hide, select any text to hide it by hand.
-- **Encrypted session key:** save the placeholder mapping as an AES-256-GCM file (PBKDF2, 310k iterations) to restore answers later or on another device.
+- **Encrypted key file:** save the placeholder mapping as an AES-256-GCM file (PBKDF2, 310k iterations) to restore answers later or on another device. The optional "remember in this browser" setting is off by default and stores the mapping unencrypted, which the app says plainly.
 - **12 languages:** English, Deutsch, Español, Français, Português, Italiano, Nederlands, Polski, Türkçe, 日本語, 中文, हिन्दी.
 - Light and dark mode, keyboard shortcut (⌘/Ctrl + Enter to copy), keeps working without a connection once the page is open.
 

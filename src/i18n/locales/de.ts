@@ -105,7 +105,7 @@ export const de: Messages = {
   'settings.allowHint': 'Eins pro Zeile: dein eigenes Unternehmen, öffentliche Namen, Produktnamen.',
   'settings.country': 'Standardland für Telefonnummern',
   'settings.remember': 'Sitzung in diesem Browser merken',
-  'settings.rememberHint': 'Standardmäßig aus. Wenn aktiv, wird der Schlüssel im lokalen Speicher dieses Browsers abgelegt, damit du Antworten nach einem Neuladen wiederherstellen kannst.',
+  'settings.rememberHint': 'Standardmäßig aus. Wenn aktiv, liegt der Schlüssel mit den echten Werten unverschlüsselt im lokalen Speicher dieses Browsers, damit du Antworten nach einem Neuladen wiederherstellen kannst. Nicht auf geteilten Rechnern einschalten. Sicher aufbewahren lässt sich der Schlüssel als verschlüsselte Schlüsseldatei.',
   'settings.model': 'Intelligente Namenserkennung',
   'settings.modelRemove': 'Heruntergeladenes Modell entfernen',
 

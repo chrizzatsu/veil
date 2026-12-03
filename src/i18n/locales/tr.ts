@@ -105,7 +105,7 @@ export const tr: Messages = {
   'settings.allowHint': 'Her satıra bir tane: kendi şirketin, herkese açık adlar, ürün adları.',
   'settings.country': 'Telefon numaraları için varsayılan ülke',
   'settings.remember': 'Oturumu bu tarayıcıda hatırla',
-  'settings.rememberHint': 'Varsayılan olarak kapalı. Açıkken anahtar bu tarayıcının yerel depolamasında tutulur; böylece sayfayı yeniledikten sonra da cevapları geri yükleyebilirsin.',
+  'settings.rememberHint': 'Varsayılan olarak kapalı. Açıkken anahtar, orijinal değerlerle birlikte, yeniden yüklemeden sonra yanıtları geri getirebilmen için bu tarayıcının yerel depolamasında şifrelenmeden saklanır. Paylaşılan bilgisayarlarda açma. Anahtarı güvenle saklamak için şifreli anahtar dosyasını kullan.',
   'settings.model': 'Akıllı ad algılama',
   'settings.modelRemove': 'İndirilen modeli kaldır',
 

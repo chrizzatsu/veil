@@ -105,7 +105,7 @@ export const es: Messages = {
   'settings.allowHint': 'Una por línea: tu propia empresa, nombres públicos, nombres de productos.',
   'settings.country': 'País predeterminado para teléfonos',
   'settings.remember': 'Recordar la sesión en este navegador',
-  'settings.rememberHint': 'Desactivado por defecto. Si lo activas, la clave se guarda en el almacenamiento local de este navegador para que puedas restaurar respuestas tras recargar.',
+  'settings.rememberHint': 'Desactivado por defecto. Si lo activas, la clave, con los valores originales, se guarda sin cifrar en el almacenamiento local de este navegador para que puedas restaurar respuestas tras recargar. No lo actives en ordenadores compartidos. Para guardar la clave de forma segura, usa el archivo de clave cifrado.',
   'settings.model': 'Detección inteligente de nombres',
   'settings.modelRemove': 'Eliminar el modelo descargado',
 

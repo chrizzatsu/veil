@@ -105,7 +105,7 @@ export const it: Messages = {
   'settings.allowHint': 'Una per riga: la tua azienda, nomi pubblici, nomi di prodotti.',
   'settings.country': 'Paese predefinito per i numeri di telefono',
   'settings.remember': 'Ricorda la sessione in questo browser',
-  'settings.rememberHint': 'Disattivato per impostazione predefinita. Se attivo, la chiave viene salvata nella memoria locale di questo browser, così puoi ripristinare le risposte dopo un ricaricamento.',
+  'settings.rememberHint': 'Disattivato per impostazione predefinita. Se attivo, la chiave, con i valori originali, viene salvata non cifrata nello storage locale di questo browser per ripristinare le risposte dopo un ricaricamento. Non attivarlo su computer condivisi. Per conservare la chiave in modo sicuro, usa il file chiave cifrato.',
   'settings.model': 'Riconoscimento intelligente dei nomi',
   'settings.modelRemove': 'Rimuovi il modello scaricato',
 

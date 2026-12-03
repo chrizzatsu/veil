@@ -105,7 +105,7 @@ export const pl: Messages = {
   'settings.allowHint': 'Jedno w wierszu: Twoja własna firma, nazwy publiczne, nazwy produktów.',
   'settings.country': 'Domyślny kraj dla numerów telefonu',
   'settings.remember': 'Zapamiętaj sesję w tej przeglądarce',
-  'settings.rememberHint': 'Domyślnie wyłączone. Gdy włączysz, klucz jest przechowywany w pamięci lokalnej tej przeglądarki, więc po odświeżeniu strony nadal przywrócisz odpowiedzi.',
+  'settings.rememberHint': 'Domyślnie wyłączone. Po włączeniu klucz wraz z oryginalnymi danymi jest zapisywany bez szyfrowania w pamięci lokalnej tej przeglądarki, aby można było przywrócić odpowiedzi po odświeżeniu. Nie włączaj na współdzielonych komputerach. Aby bezpiecznie przechować klucz, użyj zaszyfrowanego pliku klucza.',
   'settings.model': 'Inteligentne wykrywanie imion i nazwisk',
   'settings.modelRemove': 'Usuń pobrany model',
 

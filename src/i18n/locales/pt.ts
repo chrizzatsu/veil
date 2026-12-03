@@ -105,7 +105,7 @@ export const pt: Messages = {
   'settings.allowHint': 'Uma por linha: a tua própria empresa, nomes públicos, nomes de produtos.',
   'settings.country': 'País predefinido para números de telefone',
   'settings.remember': 'Lembrar a sessão neste navegador',
-  'settings.rememberHint': 'Desativado por predefinição. Quando ativo, a chave fica guardada no armazenamento local deste navegador para restaurares respostas depois de recarregar.',
+  'settings.rememberHint': 'Desativado por padrão. Quando ativo, a chave, com os valores originais, fica sem criptografia no armazenamento local deste navegador para restaurar respostas após recarregar. Não ative em computadores compartilhados. Para guardar a chave com segurança, use o arquivo de chave criptografado.',
   'settings.model': 'Deteção inteligente de nomes',
   'settings.modelRemove': 'Remover o modelo transferido',
 

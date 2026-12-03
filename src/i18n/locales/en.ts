@@ -107,7 +107,7 @@ export const en = {
   'settings.allowHint': 'One per line: your own company, public names, product names.',
   'settings.country': 'Default country for phone numbers',
   'settings.remember': 'Remember the session in this browser',
-  'settings.rememberHint': 'Off by default. When on, the key is stored in this browser’s local storage so you can restore answers after a reload.',
+  'settings.rememberHint': 'Off by default. When on, the key, including the original values, is stored unencrypted in this browser’s local storage so you can restore answers after a reload. Do not turn it on for shared computers. To keep a key safely, use the encrypted key file instead.',
   'settings.model': 'Smart name detection',
   'settings.modelRemove': 'Remove downloaded model',
 
