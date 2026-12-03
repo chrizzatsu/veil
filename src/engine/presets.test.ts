@@ -106,3 +106,15 @@ describe('presets', () => {
     expect(spans.map((s) => s.text)).toContain('10.1.1.1')
   })
 })
+
+describe('medical: names after patient words', () => {
+  it('finds the name after Patient / Patientin / patient', () => {
+    expect(found('Patient Anna Schmidt, 52 Jahre alt', 'medical')).toContain('person:Anna Schmidt')
+    expect(found('Patientin Maria von Weber kam heute', 'medical')).toContain('person:Maria von Weber')
+    expect(found('The patient John Miller reported pain', 'medical')).toContain('person:John Miller')
+  })
+  it('does not take ordinary words after patient', () => {
+    expect(found('Der Patient Ist stabil', 'medical').filter((s) => s.startsWith('person:'))).toEqual([])
+    expect(found('patient record', 'medical').filter((s) => s.startsWith('person:'))).toEqual([])
+  })
+})

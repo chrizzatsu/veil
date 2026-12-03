@@ -188,6 +188,7 @@ export const en = {
   'modi.preset.legal': 'Legal',
   'modi.preset.hr': 'HR',
   'modi.preset.developer': 'Developer',
+  'output.aiNoteRealistic': 'Note: some names and details in this text are stand-ins. Keep them exactly as written in your answer.',
 }
 
 export type MessageKey = keyof typeof en

@@ -186,4 +186,5 @@ export const de: Messages = {
   'modi.preset.legal': 'Recht',
   'modi.preset.hr': 'Personal',
   'modi.preset.developer': 'Entwicklung',
+  'output.aiNoteRealistic': 'Hinweis: Einige Namen und Angaben in diesem Text sind Platzhalter. Übernimm sie in deiner Antwort genau so, wie sie hier stehen.',
 }

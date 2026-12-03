@@ -186,4 +186,5 @@ export const zh: Messages = {
   'modi.preset.legal': '法律',
   'modi.preset.hr': '人事',
   'modi.preset.developer': '开发',
+  'output.aiNoteRealistic': '注意：本文中的部分姓名和信息是替代内容。请在回答中按原样保留它们。',
 }

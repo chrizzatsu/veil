@@ -186,4 +186,5 @@ export const nl: Messages = {
   'modi.preset.legal': 'Juridisch',
   'modi.preset.hr': 'HR',
   'modi.preset.developer': 'Ontwikkeling',
+  'output.aiNoteRealistic': 'Let op: sommige namen en gegevens in deze tekst zijn vervangers. Neem ze in je antwoord precies zo over.',
 }

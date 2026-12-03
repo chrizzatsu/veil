@@ -186,4 +186,5 @@ export const hi: Messages = {
   'modi.preset.legal': 'कानूनी',
   'modi.preset.hr': 'HR',
   'modi.preset.developer': 'डेवलपर',
+  'output.aiNoteRealistic': 'नोट: इस टेक्स्ट में कुछ नाम और विवरण बदले हुए हैं। अपने जवाब में उन्हें बिल्कुल वैसे ही लिखें जैसे वे यहाँ हैं।',
 }

@@ -70,3 +70,18 @@ describe('drawReport', () => {
     expect(texts.join('|')).toContain('Nothing found')
   })
 })
+
+describe('countByCategory with generalized values', () => {
+  it('does not count generalized ages and dates as exposed data', () => {
+    const t = 'Anna Berg, 52 Jahre'
+    const r = anonymize(
+      t,
+      [
+        { start: 0, end: 9, text: 'Anna Berg', category: 'person', source: 'pattern' },
+        { start: 11, end: 13, text: '52', category: 'custom', source: 'pattern', replacement: '50–59' },
+      ],
+      EMPTY_MAPPING,
+    )
+    expect(countByCategory(r.replacements)).toEqual([{ category: 'person', count: 1 }])
+  })
+})

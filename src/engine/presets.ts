@@ -23,6 +23,13 @@ const medical = (text: string): Span[] => [
     { group: 1 },
   ),
   ...regexSpans(text, /(?<![A-Za-z0-9])[A-Z]\d{9}(?![A-Za-z0-9])/g, 'id', { validate: isKvnrValid }),
+  // "Patient Anna Schmidt", "Patientin Maria von Weber": first and last name after the word.
+  ...regexSpans(
+    text,
+    /\b[Pp]at(?:ient(?:in|en)?|\.)\s+(\p{Lu}[\p{Ll}'-]+(?:\s+(?:von|van|de|der|zu))?(?:\s+\p{Lu}[\p{Ll}'-]+){1,2})/gu,
+    'person',
+    { group: 1 },
+  ),
   ...regexSpans(
     text,
     /(?:patient(?:en)?|fall|case|aufnahme|befund|mrn|medical record|akten)[\s-]*(?:id|nr\.?|no\.?|number|nummer|#)[\s.:#-]*([A-Z0-9][A-Z0-9/-]{2,})/gi,

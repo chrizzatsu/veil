@@ -186,4 +186,5 @@ export const pt: Messages = {
   'modi.preset.legal': 'Jurídico',
   'modi.preset.hr': 'RH',
   'modi.preset.developer': 'Desenvolvimento',
+  'output.aiNoteRealistic': 'Nota: alguns nomes e dados neste texto são substitutos. Mantenha-os exatamente como estão escritos na sua resposta.',
 }

@@ -75,7 +75,7 @@ export default function App() {
   // In final mode nothing is kept: no session, no key, no way back.
   const keptMapping = isFinal ? EMPTY_MAPPING : result.mapping
   const restored = useMemo(() => restore(reply, keptMapping), [reply, keptMapping])
-  const note = settings.addNote && result.replacements.length > 0 ? t('output.aiNote') : null
+  const note = settings.addNote && result.replacements.length > 0 ? t(settings.style === 'realistic' ? 'output.aiNoteRealistic' : 'output.aiNote') : null
 
   const notify = useCallback((message: string) => {
     setToast(message)

@@ -186,4 +186,5 @@ export const ja: Messages = {
   'modi.preset.legal': '法務',
   'modi.preset.hr': '人事',
   'modi.preset.developer': '開発',
+  'output.aiNoteRealistic': '注意：この文章の一部の名前や情報は代替のものです。回答では書かれているとおりにそのまま使ってください。',
 }

@@ -7,10 +7,15 @@ export interface CategoryCount {
 
 /** Distinct hidden values per category (a name used five times counts once). */
 export function countByCategory(
-  replacements: ReadonlyArray<{ readonly span: { readonly category: Category }; readonly placeholder: string }>,
+  replacements: ReadonlyArray<{
+    readonly span: { readonly category: Category; readonly replacement?: string }
+    readonly placeholder: string
+  }>,
 ): CategoryCount[] {
   const seen = new Map<Category, Set<string>>()
   for (const { span, placeholder } of replacements) {
+    // Generalized ages and dates are coarsened, not hidden: not "exposed data".
+    if (span.replacement !== undefined) continue
     seen.set(span.category, (seen.get(span.category) ?? new Set()).add(placeholder))
   }
   return [...seen.entries()]

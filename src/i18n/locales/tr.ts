@@ -186,4 +186,5 @@ export const tr: Messages = {
   'modi.preset.legal': 'Hukuk',
   'modi.preset.hr': 'İK',
   'modi.preset.developer': 'Yazılım',
+  'output.aiNoteRealistic': 'Not: Bu metindeki bazı isimler ve bilgiler yer tutucudur. Yanıtında onları tam olarak yazıldığı gibi koru.',
 }
