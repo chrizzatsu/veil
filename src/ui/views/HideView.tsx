@@ -65,7 +65,7 @@ export function HideView(props: HideViewProps) {
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const f = e.clipboardData?.files?.[0]
-      if (f) {
+      if (f && !e.clipboardData?.getData('text/plain')) {
         e.preventDefault()
         void readFile(f)
       }
@@ -88,6 +88,13 @@ export function HideView(props: HideViewProps) {
     return [...byPlaceholder.values()]
   }, [result])
 
+  useEffect(() => {
+    const url = image?.url
+    return () => {
+      if (url) URL.revokeObjectURL(url)
+    }
+  }, [image?.url])
+
   const canHideSelection = selection.trim().length >= 2 && !selection.includes('\n\n')
 
   const downloadImage = async () => {
@@ -98,6 +105,7 @@ export function HideView(props: HideViewProps) {
     a.href = URL.createObjectURL(blob)
     a.download = 'veil-redacted.png'
     a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
 
   return (
@@ -174,7 +182,8 @@ export function HideView(props: HideViewProps) {
               value={text}
               onChange={(v) => {
                 setText(v)
-                if (!v) setImage(null)
+                // OCR word positions only match the original text.
+                if (image) setImage(null)
               }}
               spans={spans}
               placeholder={t('input.placeholder')}

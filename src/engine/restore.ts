@@ -7,7 +7,7 @@ const LABEL_ALT = [...new Set(Object.values(LABELS))].join('|')
  * [PERSON_1], PERSON_1, [Person 1], \[PERSON\_1\], **[PERSON_1]**, 「PERSON_1」
  */
 const PLACEHOLDER_RE = new RegExp(
-  `(\\\\?[\\[【「(<{]\\s*)?\\b(${LABEL_ALT})(?:\\\\?[_\\s-])?(\\d{1,4})\\b(\\s*\\\\?[\\]】」)>}])?`,
+  `(\\\\?[\\[【「(<{]\\s*)?\\b(${LABEL_ALT})(?:\\\\?([_\\s-]))?(\\d{1,4})\\b(\\s*\\\\?[\\]】」)>}])?`,
   'gi',
 )
 
@@ -28,11 +28,11 @@ export function restore(text: string, mapping: Mapping): RestoreResult {
   let count = 0
 
   for (const m of text.matchAll(PLACEHOLDER_RE)) {
-    const [whole, open, label, num, close] = m
+    const [whole, open, label, sep, num, close] = m
     const index = m.index ?? 0
     // A bare word like "person 1" in prose is only a placeholder when it is
     // uppercase, underscored or bracketed.
-    const looksLikePlaceholder = Boolean(open && close) || label === label.toUpperCase()
+    const looksLikePlaceholder = Boolean(open && close) || (label === label.toUpperCase() && sep === '_')
     if (!looksLikePlaceholder) continue
     const key = `[${label.toUpperCase()}_${num}]`
     const entry = byPlaceholder.get(key)

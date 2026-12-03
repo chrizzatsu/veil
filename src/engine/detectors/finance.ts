@@ -1,5 +1,5 @@
 import type { Span } from '../types'
-import { regexSpans } from './util'
+import { span } from './util'
 
 const IBAN_LENGTHS: Record<string, number> = {
   AD: 24, AE: 23, AL: 28, AT: 20, AZ: 28, BA: 20, BE: 16, BG: 22, BH: 22, BR: 29, BY: 28, CH: 21, CR: 22,
@@ -39,13 +39,61 @@ export function isLuhnValid(raw: string): boolean {
   return sum % 10 === 0
 }
 
-const IBAN_RE = /\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]){11,30}\b/g
-const CARD_RE = /\b(?:\d[ -]?){12,18}\d\b/g
+const IBAN_START = /(?<![A-Za-z0-9])([A-Za-z]{2})\d{2}/g
+const CARD_START = /(?<!\d)\d(?:[ -]?\d){12,18}/g
 
-export function detectIbans(text: string): Span[] {
-  return regexSpans(text, IBAN_RE, 'iban', { validate: isValidIban })
+/**
+ * Walk from `start`, collecting `count` characters that match `isChar`, allowing
+ * single spaces or dashes between them. Returns the end index or -1.
+ */
+function takeChars(text: string, start: number, count: number, isChar: (c: string) => boolean): number {
+  let i = start
+  let taken = 0
+  while (i < text.length && taken < count) {
+    const c = text[i]
+    if (isChar(c)) {
+      taken++
+      i++
+    } else if ((c === ' ' || c === '-') && taken > 0 && isChar(text[i + 1] ?? '')) {
+      i++
+    } else {
+      break
+    }
+  }
+  return taken === count ? i : -1
 }
 
+const isAlnum = (c: string): boolean => /[A-Za-z0-9]/.test(c)
+const isDigit = (c: string): boolean => c >= '0' && c <= '9'
+
+export function detectIbans(text: string): Span[] {
+  const out: Span[] = []
+  for (const m of text.matchAll(IBAN_START)) {
+    const start = m.index ?? 0
+    const length = IBAN_LENGTHS[m[1].toUpperCase()]
+    if (!length) continue
+    const end = takeChars(text, start, length, isAlnum)
+    if (end === -1 || isAlnum(text[end] ?? '')) continue
+    const value = text.slice(start, end)
+    if (isValidIban(value)) out.push(span(start, value, 'iban'))
+  }
+  return out
+}
+
+/** Try the longest Luhn-valid prefix (19 → 13 digits), so trailing numbers like "12/25" don't hide a card. */
 export function detectCards(text: string): Span[] {
-  return regexSpans(text, CARD_RE, 'card', { validate: isLuhnValid })
+  const out: Span[] = []
+  for (const m of text.matchAll(CARD_START)) {
+    const start = m.index ?? 0
+    for (let digits = 19; digits >= 13; digits--) {
+      const end = takeChars(text, start, digits, isDigit)
+      if (end === -1 || isDigit(text[end] ?? '')) continue
+      const value = text.slice(start, end)
+      if (isLuhnValid(value)) {
+        out.push(span(start, value, 'card'))
+        break
+      }
+    }
+  }
+  return out
 }

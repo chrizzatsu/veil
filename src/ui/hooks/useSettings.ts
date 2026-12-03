@@ -32,10 +32,11 @@ export interface SettingsApi extends Settings {
 
 export function useSettings(defaultCountry: string): SettingsApi {
   const [enabled, setEnabledMap] = useStored('veil.enabled', DEFAULT_ENABLED, isEnabledMap)
-  const [customTerms, setCustomTerms] = useStored<string[]>('veil.custom', [], isStringArray)
-  const [allowlist, setAllowlist] = useStored<string[]>('veil.allow', [], isStringArray)
-  const [country, setCountry] = useStored('veil.country', '', isString)
   const [remember, setRemember] = useStored('veil.remember', false, isBoolean)
+  // Word lists can contain private names: stored only when "remember" is on.
+  const [customTerms, setCustomTerms] = useStored<string[]>('veil.custom', [], isStringArray, remember)
+  const [allowlist, setAllowlist] = useStored<string[]>('veil.allow', [], isStringArray, remember)
+  const [country, setCountry] = useStored('veil.country', '', isString)
   const [addNote, setAddNote] = useStored('veil.note', true, isBoolean)
   const [modelWanted, setModelWanted] = useStored('veil.model', false, isBoolean)
   const [theme, setTheme] = useStored<Theme>('veil.theme', 'system', isTheme)

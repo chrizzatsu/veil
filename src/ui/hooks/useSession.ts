@@ -36,7 +36,10 @@ export function useSession(remember: boolean): SessionApi {
     manualTerms,
     ignored,
     commit,
-    replace: setMapping,
+    replace: (imported) =>
+      setMapping((prev) => ({
+        entries: [...prev.entries, ...imported.entries.filter((e) => !prev.entries.some((p) => p.placeholder === e.placeholder))],
+      })),
     hideTerm: (term) => {
       const t = term.trim()
       if (t.length < 2) return

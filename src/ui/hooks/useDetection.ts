@@ -25,7 +25,10 @@ export function useDetection({ text, settings, manualTerms, ignored, ner, modelR
   const { enabled, customTerms, allowlist, country } = settings
 
   useEffect(() => {
-    if (!modelReady || !text.trim()) return
+    if (!modelReady || !text.trim()) {
+      setScanning(false)
+      return
+    }
     let cancelled = false
     const timer = setTimeout(() => {
       setScanning(true)
@@ -38,6 +41,7 @@ export function useDetection({ text, settings, manualTerms, ignored, ner, modelR
     return () => {
       cancelled = true
       clearTimeout(timer)
+      setScanning(false)
     }
   }, [text, modelReady, ner])
 
@@ -54,7 +58,7 @@ export function useDetection({ text, settings, manualTerms, ignored, ner, modelR
       modelSpans.text === text
         ? modelSpans.spans.filter((s) => enabled[s.category] && !isAllowed(s.text, allow))
         : []
-    return mergeSpans([...rules, ...manual, ...fromModel])
+    return mergeSpans([...rules, ...manual, ...fromModel], text)
   }, [text, country, customTerms, allowlist, ignored, enabled, manualTerms, modelSpans])
 
   return { spans, scanning: scanning && modelReady }

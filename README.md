@@ -19,7 +19,7 @@ Everything runs in your browser. No server, no account, no tracking. Your text n
 
 ## Privacy, enforced by the browser
 
-The page ships a strict Content Security Policy. It may only download its own files, the optional model from Hugging Face and OCR language packs from jsDelivr. It cannot `POST` your text anywhere. Check it yourself: open DevTools → Network while you use it. An end-to-end test (`tests/e2e/flow.spec.ts`) verifies that working with Veil makes no requests to other hosts.
+The page ships a strict Content Security Policy. It may only download its own files, the optional model from Hugging Face and OCR language packs from jsDelivr. Veil itself never sends your text anywhere. Check it yourself: open DevTools → Network while you use it. An end-to-end test (`tests/e2e/flow.spec.ts`) verifies that working with Veil makes no requests to other hosts.
 
 Nothing is stored unless you switch on "Remember the session in this browser" (local storage only).
 

@@ -52,6 +52,7 @@ export class NerClient {
     this.worker = null
     this.pending.forEach((resolve) => resolve(new Error(message)))
     this.pending.clear()
+    this.texts.clear()
   }
 
   private handle(msg: NerResponse) {
@@ -70,6 +71,7 @@ export class NerClient {
       if (msg.id !== undefined) {
         this.pending.get(msg.id)?.(new Error(msg.message))
         this.pending.delete(msg.id)
+        this.texts.delete(msg.id)
       } else {
         this.fail(msg.message)
       }

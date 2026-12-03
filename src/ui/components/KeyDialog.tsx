@@ -35,6 +35,8 @@ export function KeyDialog({ open, onClose, mapping, onImport, notify }: KeyDialo
     try {
       const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-')
       download(`veil-key-${stamp}.json`, await encryptMapping(mapping, pass))
+    } catch {
+      notify(t('toast.copyFailed'))
     } finally {
       setBusy(false)
     }
@@ -66,7 +68,15 @@ export function KeyDialog({ open, onClose, mapping, onImport, notify }: KeyDialo
   }
 
   return (
-    <Dialog open={open} title={t('key.title')} onClose={onClose}>
+    <Dialog
+      open={open}
+      title={t('key.title')}
+      onClose={() => {
+        setPass('')
+        setError('')
+        onClose()
+      }}
+    >
       <p className="muted">{t('key.intro')}</p>
       <label className="field__label" htmlFor="passphrase">{t('key.passphrase')}</label>
       <input

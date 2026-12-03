@@ -1,18 +1,24 @@
 import { LABELS, type Category, type Mapping, type MappingEntry, type Span } from './types'
 
+const CASE_INSENSITIVE = new Set<Category>(['person', 'org', 'location', 'address', 'email', 'url', 'custom'])
+
 /** Two mentions of the same thing get the same key → same placeholder. */
 export function entityKey(category: Category, value: string): string {
-  const v = value.trim().toLowerCase()
+  const trimmed = value.trim()
   if (category === 'phone' || category === 'card' || category === 'iban') {
-    return `${category}:${v.replace(/[^0-9a-z+]/g, '')}`
+    return `${category}:${trimmed.toLowerCase().replace(/[^0-9a-z+]/g, '')}`
   }
+  // Secrets and IDs are case-sensitive: "AbC1" and "abc1" are different values.
+  const v = CASE_INSENSITIVE.has(category) ? trimmed.toLowerCase() : trimmed
   return `${category}:${v.replace(/\s+/g, ' ')}`
 }
 
 function nextPlaceholder(category: Category, entries: readonly MappingEntry[]): string {
   const label = LABELS[category]
-  const used = entries.filter((e) => e.category === category).length
-  return `[${label}_${used + 1}]`
+  const used = entries
+    .filter((e) => e.category === category)
+    .map((e) => Number(/_(\d+)\]$/.exec(e.placeholder)?.[1] ?? 0))
+  return `[${label}_${Math.max(0, ...used) + 1}]`
 }
 
 const tokens = (v: string): string[] => v.toLowerCase().split(/\s+/).filter(Boolean)

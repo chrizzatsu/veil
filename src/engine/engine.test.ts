@@ -99,7 +99,35 @@ describe('pattern detectors', () => {
   })
 })
 
+describe('review findings', () => {
+  it('hides emails with non-ASCII characters completely', () => {
+    const found = cats(detectPatterns('Mail müller@firma.de or info@bücher.de'))
+    expect(found).toContain('email:müller@firma.de')
+    expect(found).toContain('email:info@bücher.de')
+  })
+
+  it('finds IBANs and cards followed by more text', () => {
+    const found = cats(detectPatterns('IBAN: DE89 3704 0044 0532 0130 00 BIC: COBADEFF. Card 4111 1111 1111 1111 12/25. lower de89370400440532013000'))
+    expect(found).toContain('iban:DE89 3704 0044 0532 0130 00')
+    expect(found).toContain('card:4111 1111 1111 1111')
+    expect(found).toContain('iban:de89370400440532013000')
+  })
+
+  it('finds the value even when it equals the key name', () => {
+    expect(cats(detectPatterns('api_key=api_key_live_9x8y7z'))).toContain('secret:api_key_live_9x8y7z')
+  })
+})
+
 describe('mergeSpans', () => {
+  it('a stronger span inside a weaker one widens to cover both', () => {
+    const merged = mergeSpans([
+      { start: 0, end: 19, text: 'john.smith@acme.com', category: 'email', source: 'pattern' },
+      { start: 11, end: 15, text: 'acme', category: 'custom', source: 'custom' },
+    ])
+    expect(merged).toHaveLength(1)
+    expect([merged[0].start, merged[0].end]).toEqual([0, 19])
+  })
+
   it('keeps the higher priority span on overlap and sorts by position', () => {
     const spans: Span[] = [
       { start: 10, end: 20, text: 'x'.repeat(10), category: 'person', source: 'model' },
@@ -160,6 +188,20 @@ describe('anonymize + restore', () => {
     const { output, mapping } = anonymize(txt, sp, EMPTY_MAPPING)
     expect(output).toBe('[PERSON_1] signed. Ask [PERSON_1], not [PERSON_1].')
     expect(mapping.entries).toHaveLength(1)
+  })
+
+  it('keeps secrets that differ only in case apart', () => {
+    const txt = 'AbC123xyz and abc123XYZ'
+    const { output } = anonymize(txt, [
+      { start: 0, end: 9, text: 'AbC123xyz', category: 'secret', source: 'pattern' },
+      { start: 14, end: 23, text: 'abc123XYZ', category: 'secret', source: 'pattern' },
+    ], EMPTY_MAPPING)
+    expect(output).toBe('[SECRET_1] and [SECRET_2]')
+  })
+
+  it('does not treat prose like "step ID 1" as a placeholder', () => {
+    const { mapping } = anonymize('id 12345', [{ start: 3, end: 8, text: '12345', category: 'id', source: 'pattern' }], EMPTY_MAPPING)
+    expect(restore('See step ID 1 and [ID_1].', mapping).output).toBe('See step ID 1 and 12345.')
   })
 
   it('leaves unknown placeholders untouched and reports them', () => {

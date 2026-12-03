@@ -18,13 +18,13 @@ export function regexSpans(
   opts: { group?: number; validate?: (value: string) => boolean } = {},
 ): Span[] {
   const out: Span[] = []
-  const flags = re.flags.includes('g') ? re.flags : re.flags + 'g'
+  const flags = (re.flags.includes('g') ? re.flags : re.flags + 'g') + (re.flags.includes('d') ? '' : 'd')
   const rx = new RegExp(re.source, flags)
   for (const m of text.matchAll(rx)) {
     const group = opts.group ?? 0
     const value = m[group]
     if (!value || m.index === undefined) continue
-    const offset = group === 0 ? 0 : m[0].indexOf(value)
+    const offset = group === 0 ? 0 : (m.indices?.[group]?.[0] ?? m.index) - m.index
     const trimmed = value.replace(/[\s.,;:]+$/u, '')
     if (!trimmed) continue
     if (opts.validate && !opts.validate(trimmed)) continue
