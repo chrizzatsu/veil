@@ -2,6 +2,8 @@
 
 **Don't leak your clients, code or API keys to AI.** Use it free: **[veiltool.vercel.app](https://veiltool.vercel.app)**
 
+![Veil hides names, emails, IBANs and API keys before you paste into AI, then puts them back in the answer](docs/demo.gif)
+
 *Deutsch: Kundendaten pseudonymisieren, bevor sie in die KI gehen (DSGVO im Blick). Veil behält einen Schlüssel, deshalb pseudonymisiert es und anonymisiert nicht.*
 
 Veil swaps names, emails, phone numbers, IBANs, card numbers, addresses, API keys and your own secret words for placeholders like `[PERSON_1]` before you paste text into ChatGPT, Claude, Gemini or any other AI. When the answer comes back, paste it into Veil and every placeholder turns back into the real detail.
@@ -64,3 +66,7 @@ Issues and pull requests are welcome: new ID formats, better address detection, 
 ## License
 
 MIT
+
+---
+
+If Veil saved you from pasting something you shouldn't have, a ⭐ helps others find it. Made by [@chrizzatsu](https://x.com/chrizzatsu), follow for more free AI tools.
