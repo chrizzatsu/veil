@@ -15,7 +15,7 @@ Everything runs in your browser. No server, no account, no tracking. Your text n
 - **Your rules:** words to always hide, words to never hide, select any text to hide it by hand.
 - **Encrypted session key:** save the placeholder mapping as an AES-256-GCM file (PBKDF2, 310k iterations) to restore answers later or on another device.
 - **12 languages:** English, Deutsch, Español, Français, Português, Italiano, Nederlands, Polski, Türkçe, 日本語, 中文, हिन्दी.
-- Light and dark mode, keyboard shortcut (⌘/Ctrl + Enter to copy), works offline after the first load.
+- Light and dark mode, keyboard shortcut (⌘/Ctrl + Enter to copy), keeps working without a connection once the page is open.
 
 ## Privacy, enforced by the browser
 
